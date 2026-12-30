@@ -1,0 +1,12 @@
+*.db*
+__pycache__/
+.env*
+.venv/
+*.log
+exports/
+*.zip
+models/
+Label_*.html
+GamePulse_Offline.html
+GP-*.json
+Scores-*.json

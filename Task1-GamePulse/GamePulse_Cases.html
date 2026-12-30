@@ -1,0 +1,86 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';base-uri 'none'">
+<title>GamePulse · 选题编辑台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff4f6;color:#173750;font:16px/1.7 system-ui}
+header{background:#0b2c40;color:white;padding:24px max(4%,calc((100% - 1060px)/2))}main{max-width:1100px;margin:auto;padding:20px}
+h1,h2,p{margin:0 0 10px}small{color:#537187}header small{color:#81e1cf}article{background:white;border-radius:14px;padding:22px;min-width:0}
+section{display:grid;grid-template-columns:1fr 1.2fr;gap:16px;margin:14px 0}button{font:inherit;cursor:pointer;padding:8px 14px;border:1px solid #98b2bd;color:#18415a;background:white;border-radius:8px;margin:4px}
+button[aria-pressed=true],.primary{background:#066b61;color:white;border-color:#066b61}button:disabled{opacity:.5;cursor:default}
+textarea,input{display:block;font:inherit;width:100%;border:1px solid #b5cbd1;border-radius:8px;padding:8px;margin:6px 0 14px}
+aside{border-radius:8px;padding:12px;background:#fff1d8;color:#854208;margin-bottom:12px}blockquote{background:#edf7f6;margin:10px 0;padding:12px;border-left:4px solid #118673}summary{cursor:pointer}#state{color:#075b50;font-weight:650}#notice{color:#8e4118}
+@media(max-width:750px){section{grid-template-columns:1fr}main{padding:12px}article{padding:14px}}
+</style>
+<header><small>GAMEPULSE　 /　历史案例回放　 ·　 2026.12</small><h1>选题编辑台</h1>从候选话题到人工确认　/　真实 DeepSeek 输出，证据为匿名中文概述。仅在当前浏览器演练，不会发布。</header>
+<main><nav id="tabs"></nav><section><article>
+<small id="scope"></small><h2 id="game"></h2>
+<p id="method"></p><small id="date"></small><blockquote id="backloggd"></blockquote><small id="steamDate"></small><blockquote id="steam"></blockquote>
+<p id="note"></p><details><summary>查看模型原稿及用量</summary><p id="original"></p><p id="usage"></p></details>
+</article><article>
+<small id="state"></small><h2>审核与修改</h2><aside id="warning"></aside>
+<button id="revise">载入编辑建议</button><button id="reset">恢复原稿</button>
+<label>标题<input id="title"></label><label>选题角度<textarea id="angle" rows="4"></textarea></label>
+<small id="risk"></small><label>审核意见<textarea rows="2" id="reason"></textarea></label>
+<button class="primary" id="accept">确认采纳</button><button id="hold">暂缓</button><button id="reject">驳回</button>
+<p id="notice" role="status"></p>
+</article></section>
+<article><h2 id="total"></h2><small>编辑后需重新确认。仅导出当前已采纳版本，保留时间与理由。更换浏览器前请导出。</small><br>
+<button id="export">导出已采纳选题</button><small id="storage"></small><textarea hidden readonly id="backup" aria-label="导出内容"></textarea>
+<details><summary>查看本次演练的审核记录</summary><div id="log"></div></details></article></main>
+<script>
+const data=[{"id": 44, "game": "漫威争锋", "topic": "平衡性", "period": "周内", "date": "2026-12-15", "steamDate": "2026-12-14", "score": 0.7151, "backloggd": "批评英雄平衡及设计方向，并与同类游戏比较。", "steam": "把英雄平衡列为缺点。", "note": "两边都批评平衡，但没有足够证据定位到同一位英雄。", "title": "英雄平衡性：玩家反馈中的两种不满", "angle": "以两个平台的玩家原文为引，梳理对英雄平衡与设计哲学的负面反馈，邀请玩家补充具体英雄与场景，避免将个别感受表述为整体结论。", "risk": "样本量小且缺少具体英雄、模式与时间范围，无法判断普遍性、因果关系或热度变化；未提供官方公告或修复信息。", "audience": "漫威争锋玩家与关注英雄射击游戏平衡性的社区用户", "suggestion": "《漫威争锋》哪些英雄或对局场景让你感到失衡？", "revision": "分别收集玩家认为偏强和偏弱的角色、模式和具体对局场景，暂不推断胜率和原因。", "warning": "", "calls": 3, "tokens": 1443}, {"id": 75, "game": "漫威争锋", "topic": "社区氛围", "period": "跨期", "date": "2026-12-06", "steamDate": "2026-12-16", "score": 0.7794, "backloggd": "认可美术和动画，但认为社区攻击性很强。", "steam": "整体印象良好，认为有攻击性的玩家不多。", "note": "两条评论评价方向相反，不足以证明社区变差或改善。", "title": "同一款游戏，两种社区印象：漫威争锋的社区氛围讨论", "angle": "以两个平台玩家对社区氛围的不同描述为切口，发起“你遇到的社区氛围是怎样的”讨论，邀请玩家分享具体场景，避免对整体氛围下结论。", "risk": "样本仅来自两个平台且跨期，无法推断普遍性、因果关系或热度变化；玩家感受与官方事实需区分，具体时间、场景与诉求未知。", "audience": "漫威争锋玩家及关注社区氛围的潜在玩家", "suggestion": "《漫威争锋》玩家为什么对社区氛围印象不同？", "revision": "征集不同模式、语音及文字互动中的正反体验，明确体验因人而异。", "warning": "", "calls": 3, "tokens": 1603}, {"id": 341, "game": "永劫无间", "topic": "性能优化", "period": "跨期", "date": "2025-03-27", "steamDate": "2026-12-13", "score": 0.6715, "backloggd": "认为优化很差，同时肯定游戏特色。", "steam": "批评游戏优化。", "note": "两条都批评优化。关于游戏特色的肯定不构成对性能的好评。", "title": "永劫无间性能优化：玩家反馈中的体验两面", "angle": "整理两个平台玩家对性能优化的直接反馈，呈现负面评价与正面体验并存的讨论角度，引导玩家分享具体场景与配置，而非给出优化结论。", "risk": "样本量小且缺少具体配置、场景与官方公告，无法判断问题普遍性、原因或热度变化；玩家感受不等同于官方事实。", "audience": "永劫无间玩家及关注性能体验的潜在用户", "suggestion": "《永劫无间》玩家说优化差，具体发生在哪些场景？", "revision": "分别呈现两条优化批评。单独说明其中一位玩家也认可游戏特色，向玩家征集设备配置和复现情境。", "warning": "请分别说明性能评价和其他优点。没有明确的性能好评时，不要把优化写成正反两面。", "calls": 3, "tokens": 1354}], $=id=>document.getElementById(id), key='gp-cases-20261227-v1';
+let i=0,historyLog=[],work=data.map(x=>({title:x.title,angle:x.angle,reason:'',status:'待审核'}));
+try{
+ const saved=JSON.parse(localStorage.getItem(key));
+ if(saved&&saved.work?.length===data.length&&Array.isArray(saved.historyLog)){work=saved.work;historyLog=saved.historyLog;}
+}catch{$('storage').textContent='浏览器存储不可用，请及时导出。'}
+function accepted(){return work.flatMap((w,k)=>w.status==='采纳'?[{...w,caseId:data[k].id,game:data[k].game,topic:data[k].topic,period:data[k].period,risk:data[k].risk}]:[])}
+function persist(){
+ try{localStorage.setItem(key,JSON.stringify({work,historyLog}));$('storage').textContent='已保存至当前浏览器。'}
+ catch{$('storage').textContent='未保存，关闭前请导出。'}
+}
+function count(){
+ $('state').textContent='当前状态 · '+work[i].status;
+ $('total').textContent='已采纳 '+accepted().length+' / '+data.length;
+ $('export').disabled=!accepted().length;$('backup').hidden=true;
+ $('log').textContent=historyLog.map(x=>x.time+'　'+x.topic+' · '+x.status+'　'+x.reason).reverse().join(' ｜ ')||'暂无记录';
+}
+function paint(){
+ const d=data[i],w=work[i];$('notice').textContent='';
+ data.forEach((_,k)=>$('tabs').children[k].setAttribute('aria-pressed',String(i===k)));
+ for(const id of ['backloggd','steam','note'])$(id).textContent=d[id];
+ $('scope').textContent=d.period+' · '+d.topic;
+ $('game').textContent=d.game;
+ $('method').textContent='同游戏 BGE-M3 检索与话题词核对 · 余弦相似度 '+d.score+'。仅表示话题相近。';
+ $('date').textContent='Backloggd　'+d.date;$('steamDate').textContent='Steam　'+d.steamDate+' UTC';
+ $('original').textContent=d.title+'　'+d.angle;
+ $('usage').textContent='DeepSeek · '+d.calls+' 次调用 · '+d.tokens+' tokens';
+ $('risk').textContent='受众 · '+d.audience+'　风险 · '+d.risk;
+ $('warning').hidden=!d.warning;$('warning').textContent='原稿复核提醒 · '+d.warning;
+ for(const id of ['title','angle','reason'])$(id).value=w[id];
+ count();
+}
+function edit(){
+ const w=work[i];for(const id of ['title','angle','reason'])w[id]=$(id).value;
+ w.status='待审核';$('notice').textContent='';persist();count();
+}
+function decide(status){
+ const w=work[i],d=data[i];
+ if(!w.reason.trim()||status==='采纳'&&(!w.title.trim()||!w.angle.trim())){$('notice').textContent='请填写审核意见，采纳时须保留标题和角度。';return}
+ if(status==='采纳'&&d.warning&&(w.title.trim()===d.title||w.angle.trim()===d.angle||/两面|正反|褒贬|负面.{0,12}正面|正面.{0,12}负面/.test(w.title+w.angle))){
+ $('notice').textContent='请先修改标题和角度，区分优化评价与游戏特色。';return}
+ w.status=status;w.time=new Date().toISOString();historyLog.push({...w,topic:d.topic,caseId:d.id});persist();count();$('notice').textContent='已记录 · '+status;
+}
+data.forEach((d,k)=>{const b=document.createElement('button');b.textContent=(k+1)+'　'+d.topic;b.onclick=()=>{i=k;paint()};$('tabs').append(b)});
+for(const id of ['title','angle','reason'])$(id).oninput=edit;
+$('revise').onclick=()=>{$('title').value=data[i].suggestion;$('angle').value=data[i].revision;edit()};
+$('reset').onclick=()=>{$('title').value=data[i].title;$('angle').value=data[i].angle;edit()};
+$('accept').onclick=()=>decide('采纳');$('reject').onclick=()=>decide('驳回');$('hold').onclick=()=>decide('暂缓');
+$('export').onclick=()=>{
+ const text=JSON.stringify({mode:'历史演练',items:accepted()},null,2);
+ $('backup').hidden=false;$('backup').value=text;
+ const a=document.createElement('a');a.download='GamePulse_Approved.json';a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+ $('storage').textContent='已请求下载，请核对文件。如未下载，可复制下方文本。';
+};
+paint();
+</script></html>

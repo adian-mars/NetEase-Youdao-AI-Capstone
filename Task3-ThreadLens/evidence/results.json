@@ -1,0 +1,279 @@
+[
+  {
+    "post": "有人说 2025 年 4 月西班牙和葡萄牙的大停电是法国输电线起火造成的。这个说法可靠吗？",
+    "q": "@grok 这是真的吗？",
+    "v1.3": {
+      "query": "西班牙 葡萄牙 2025年4月 大停电 原因 法国 输电线 起火 ENTSO-E 报告",
+      "at": "2026-12-21T04:09:59+00:00",
+      "found": 10,
+      "kept": 5,
+      "tokens": 1716,
+      "models": 2,
+      "verdict": "与证据不符",
+      "msg": "不可靠。ENTSO-E专家组最终报告认定，2025年4月28日伊比利亚半岛大停电是多种相互作用的因素共同导致，并非单一故障；报告未将法国输电线起火列为原因。",
+      "n": 1,
+      "parent": 0,
+      "q": "@grok 这是真的吗？",
+      "urls": [
+        "https://www.entsoe.eu/publications/blackout/28-april-2025-iberian-blackout/?trk=public_post_comment-text#1",
+        "https://www.163.com/dy/article/KOT8DK3N0514A8IL.html?spss=adap_pc#1",
+        "https://www.erse.pt/media/mxwkbflv/erseexplica_relat%c3%b3rio-final_20mar%c3%a7o-2026.pdf#1"
+      ]
+    },
+    "v1.4.1": {
+      "query": "西班牙 葡萄牙 2025年4月28日 大停电 原因 法国 输电线 起火 ENTSO-E 报告",
+      "at": "2026-12-25T08:56:34+00:00",
+      "found": 10,
+      "kept": 5,
+      "tokens": 4037,
+      "models": 3,
+      "fetches": [
+        {
+          "domain": "rte-france.com",
+          "status": "正文已选段"
+        },
+        {
+          "domain": "entsoe.eu",
+          "status": "正文已选段"
+        }
+      ],
+      "review": "模型复核与片段编号校验通过",
+      "verdict": "与证据不符",
+      "msg": "不可靠。ENTSO-E专家组的最终报告认定，事故源于西班牙电网电压快速失控上升，叠加电压控制手段不足、部分发电设施行为不当及连续脱网，导致系统失衡；西班牙、葡萄牙机组几乎全部脱网后，与法国、摩洛哥的互联线路才自动断开。材料未提及法国输电线起火，反而显示法国线路是事故后果而非起因。",
+      "sources": [
+        {
+          "title": "Question écrite n° 7746",
+          "url": "https://questions.assemblee-nationale.fr/q17/17-7746QE.htm",
+          "domain": "questions.assemblee-nationale.fr",
+          "date": "日期未知",
+          "excerpt": "Conséquences du black-out énergétique sur la péninsule ibérique cet incident a provoqué la déconnexion quasi totale des unités de production espagnoles et portugaises, entraînant dans la foulée la coupure automatique des interconnexions avec la France et le Maroc. Cet événement a fait l'objet d'une analyse approfondie au niveau européen sous l'égide de l'association européenne des gestionnaires de réseaux de transport d'électricité (ENTSO-E), à travers un panel d'experts chargé d'en établir précisément les causes et d'en tirer les enseignements. Le rapport final ENTSO-E confirme que l'incident a été provoqué par une élévation rapide et non maîtrisée du niveau de tension sur le système espagnol, dans un contexte de moyens de contrôle de tension insuffisamment efficaces, de comportements inadaptés de certaines installations de production et de déconnexions successives ayant conduit à un déséquilibre du système.",
+          "score": 1.9828028678894043,
+          "authority": 4,
+          "kind": "搜索摘要",
+          "quote": "Le rapport final ENTSO-E confirme que l'incident a été provoqué par une élévation rapide et non maîtrisée du niveau de tension sur le système espagnol, dans un contexte de moyens de contrôle de tension insuffisamment efficaces, de comportements inadaptés de certaines installations de production et de déconnexions successives ayant conduit à un déséquilibre … Conséquences du black-out énergétique sur la péninsule ibérique cet incident a provoqué la déconnexion quasi totale des unités de production espagnoles et portugaises, entraînant dans la foulée la coupure automatique des interconnexions avec la France et le Maroc.",
+          "segments": {
+            "5.3": "Le rapport final ENTSO-E confirme que l'incident a été provoqué par une élévation rapide et non maîtrisée du niveau de tension sur le système espagnol, dans un contexte de moyens de contrôle de tension insuffisamment efficaces, de comportements inadaptés de certaines installations de production et de déconnexions successives ayant conduit à un déséquilibre",
+            "5.1": "Conséquences du black-out énergétique sur la péninsule ibérique cet incident a provoqué la déconnexion quasi totale des unités de production espagnoles et portugaises, entraînant dans la foulée la coupure automatique des interconnexions avec la France et le Maroc."
+          }
+        },
+        {
+          "title": "Vol",
+          "url": "https://energy.mofa.go.kr/common/download.jsp?file_name=20260407_165536_0.pdf&file_name_org=%5B%ED%8A%B9%EC%A7%91%5D+%EA%B5%AD%EC%A0%9C+%EA%B8%B0%ED%9B%84%EF%BD%A5%EC%97%90%EB%84%88%EC%A7%80+%EB%B6%84%EC%84%9D%28vol.%2B26-12%ED%98%B8%29.pdf",
+          "domain": "energy.mofa.go.kr",
+          "date": "日期未知",
+          "excerpt": "※ 2025.4.28 이베리아 반도(스페인·포르투갈 전역)에서 발생한 대정전 사태 관련, 유럽 송전 시스템 운영자 네트워크(ENTSO-E)가 발표(3.20)한 최종 분석 보고서 주요 내용 정리 ## 1 주요 내용 대정전 당일(4.28) 상황 ㅇ사고 당일 높은 일사량으로 태양광 발전량이 크게 증가하면서 스페인 남서부 지역에서의 발전량이 지역 수요를 초과하여 스페인 내 다른 지역 및 프랑스로의 송전이 증가하였으며, 이로 인해 전력망 내 전력 흐름이 불균형한 상태가 지속됨. ㅇ12시32분경 전력망 전압이 빠르게 상승하면서 일부 재생에너지 발전 설비의 출력 감소 및 차단이 발생, 약 500MW 규모의 재생에너지 출력이 감소하였으며, 다수의 소규모 태양광 설비 또한 전압 상승에 따른 보호장치 작동으로 다수 차단됨. - 이후 스페인 전역에서 태양광 및 풍력 발전 설비가 연쇄적으로 차단되었고 총 2.5GW 이상의 발전용량이 상실되면서, 전압 상승이 가속 ㅇ전압 상승과 발전 설비 탈락(failure)이 반복되는 과정에서 전력망이 안정성을 상실하면서 무효전력 공급 감소로 이어졌으며, 이는 다시 전압 상승을 유발하는 악순환 구조가 형성되면서 12시 33분경 스페인, 포르투갈 전력망이 여타 유럽 국가 전력망과의 동기 상태를 유지하지 못하고 분리됨. - 자동 부하 차단 등 정전 방지 시스템이 작동하였으나 발전 손실 규모가 너무 커 12시 33분 23초경 전력망 붕괴가 발생 주요 사고 원인 분석 ㅇ조사 결과, 해당 대정전 사태는 진동 현상, 전압, 무효전력 제어의 공백, 전압 조정 방식 차이, 스페인 내 급격한 출력 감소 및 발전기 차단, 불균등한 안정화 능력 등 여러 요인이 복합적으로 상호작용하면서 발생하였으며, 이러한 요인들로 전압의 급격한 상승과 연쇄적인 발전기 차단이 이뤄지면서 대정전 사태가 발생함.",
+          "score": 2.0542540550231934,
+          "authority": 4,
+          "kind": "搜索摘要",
+          "quote": "- 자동 부하 차단 등 정전 방지 시스템이 작동하였으나 발전 손실 규모가 너무 커 12시 33분 23초경 전력망 붕괴가 발생 주요 사고 원인 분석 ㅇ조사 결과, 해당 대정전 사태는 진동 현상, 전압, 무효전력 제어의 공백, 전압 조정 방식 차이, 스페인 내 급격한 출력 감소 및 발전기 차단, 불균등한 안정화 능력 등 여러 요인이 복합적으로 상호작용하면서 발생하였으며, 이러한 요인들로 전압의 급격한 상승과 연쇄적인 발전기 차단이 이뤄지면서 대정전 사태가 발생함.",
+          "segments": {
+            "4.4": "- 자동 부하 차단 등 정전 방지 시스템이 작동하였으나 발전 손실 규모가 너무 커 12시 33분 23초경 전력망 붕괴가 발생 주요 사고 원인 분석 ㅇ조사 결과, 해당 대정전 사태는 진동 현상, 전압, 무효전력 제어의 공백, 전압 조정 방식 차이, 스페인 내 급격한 출력 감소 및 발전기 차단, 불균등한 안정화 능력 등 여러 요인이 복합적으로 상호작용하면서 발생하였으며, 이러한 요인들로 전압의 급격한 상승과 연쇄적인 발전기 차단이 이뤄지면서 대정전 사태가 발생함."
+          }
+        }
+      ],
+      "audit": {
+        "code": "accepted",
+        "selected": [
+          "5.3",
+          "5.1",
+          "4.4"
+        ],
+        "available": 8,
+        "draft_source_count": 2
+      },
+      "ms": 4056,
+      "timings": {
+        "生成搜索词": 991,
+        "搜索": 623,
+        "读取1": 317,
+        "读取2": 239,
+        "生成回答": 1333,
+        "证据审查": 541
+      }
+    }
+  },
+  {
+    "post": "有人说 2025 年 4 月西班牙和葡萄牙的大停电是法国输电线起火造成的。这个说法可靠吗？",
+    "q": "专家组最终调查报告认为停电的真正原因是什么？",
+    "v1.3": {
+      "query": "ENTSO-E 2025年4月28日 伊比利亚半岛 停电 最终报告 原因 法国 输电线 起火",
+      "at": "2026-12-21T04:10:24+00:00",
+      "found": 10,
+      "kept": 5,
+      "tokens": 1861,
+      "models": 2,
+      "verdict": "与证据不符",
+      "msg": "不可靠。ENTSO-E专家组2026年3月发布的最终报告认定，2025年4月28日伊比利亚半岛大停电是多种相互作用的因素共同导致，并非单一故障，也未将法国输电线起火列为原因。",
+      "n": 2,
+      "parent": 1,
+      "q": "专家组最终调查报告认为停电的真正原因是什么？",
+      "urls": [
+        "https://www.rte-france.com/actualites/mise-jour-25-mars-2026-foire-questions-black-out-28-avril-2025-sur-peninsule-iberique#1",
+        "https://www.entsoe.eu/publications/blackout/28-april-2025-iberian-blackout/?trk=public_post_comment-text#1",
+        "https://www.escn.com.cn/news/show-2243955.html#1"
+      ]
+    },
+    "v1.4.1": {
+      "query": "ENTSO-E 2025年4月 伊比利亚半岛 大停电 最终报告 原因 电压失控",
+      "at": "2026-12-25T08:56:38+00:00",
+      "found": 10,
+      "kept": 5,
+      "tokens": 3579,
+      "models": 3,
+      "fetches": [
+        {
+          "domain": "entsoe.eu",
+          "status": "正文已选段"
+        },
+        {
+          "domain": "fepc.or.jp",
+          "status": "正文已选段"
+        }
+      ],
+      "review": "模型复核与片段编号校验通过",
+      "verdict": "有依据",
+      "msg": "ENTSO-E专家组最终报告认定，停电是多种因素叠加的结果：振荡、电压与无功控制存在缺口、电压调节做法不一致、西班牙发电出力快速下降及机组脱网、稳定能力不均，导致电压快速上升和发电机组连锁脱网，最终造成西班牙和葡萄牙大陆停电。报告未将法国输电线起火列为起因。",
+      "sources": [
+        {
+          "title": "28 April 2025 Blackout",
+          "url": "https://www.entsoe.eu/publications/blackout/28-april-2025-iberian-blackout/?trk=public_post_comment-text",
+          "domain": "entsoe.eu",
+          "date": "2026-03-19",
+          "excerpt": "# 28 April 2025 Blackout The final report of the Expert Panel on the 28 April 2025 blackout in continental Spain and Portugal identifies the causes of the blackout and outlines recommendations to strengthen the resilience of Europe’s interconnected electricity system. It was prepared by a technical Expert Panel of 49 members, including representatives from Transmission System Operators (TSOs), Regional Coordination Centres (RCCs), ACER and National Regulatory Authorities (NRAs), and was chaired by experts from two unaffected TSOs. The investigation concludes that the blackout resulted from a combination of many interacting factors, including oscillations, gaps in voltage and reactive power control, differences in voltage regulation practices, rapid output reductions and generator disconnections in Spain, and uneven stabilisation capabilities. These factors led to fast increases of voltage and cascading generation disconnections in Spain, resulting in the blackout in continental Spain and Portugal. Figure 1 – Geographic area affected by the incident of 28 April 2025. Under the legal requirements of both SO GL and the ICS Methodology, when the incident is classified according to the ICS Methodology criteria as scale 3 incident – blackout – the Expert Panel is tasked to investigate the root causes of the incident, produce a comprehensive analysis, and make recommendations in a final report, published on 20 March 2026.",
+          "score": 2.9791355488118434,
+          "authority": 4,
+          "kind": "网页正文",
+          "quote": "The investigation concludes that the blackout resulted from a combination of many interacting factors, including oscillations, gaps in voltage and reactive power control, differences in voltage regulation practices, rapid output reductions and generator disconnections in Spain, and uneven stabilisation capabilities. … These factors led to fast increases of voltage and cascading generation disconnections in Spain, resulting in the blackout in continental Spain and Portugal.",
+          "segments": {
+            "1.3": "The investigation concludes that the blackout resulted from a combination of many interacting factors, including oscillations, gaps in voltage and reactive power control, differences in voltage regulation practices, rapid output reductions and generator disconnections in Spain, and uneven stabilisation capabilities.",
+            "1.4": "These factors led to fast increases of voltage and cascading generation disconnections in Spain, resulting in the blackout in continental Spain and Portugal."
+          }
+        },
+        {
+          "title": "[スペイン] ENTSO-E、2025年4月のイベリア半島大停電の最終報告書を公表 － 海外電力関連情報｜電気事業連合会",
+          "url": "https://www.fepc.or.jp/pr/kaigai/kaigai_topics/1271643_8182.html",
+          "domain": "fepc.or.jp",
+          "date": "2026-04-01",
+          "excerpt": "欧州送電系統運用者ネットワーク（ENTSO-E）は2026年3月20日、2025年4月にイベリア半島で発生した大停電に関する最終報告書を公表した。 ENTSO-Eは、今回の事故の鍵となる現象は、スペイン系統における電圧制御の非有効性であったとした。 停電に至る過程について、系統の急速な電圧上昇と電圧制御の喪失のもとで、発電出力の低下や発電設備の解列（機器保護のための自動切り離し）が重なり、スペインで電圧の不安定化と発電機の連鎖脱落が生じた。 また原因として、従来型発電機の無効電力出力が期待通りでなかったこと、再エネ電源が固定力率運転（有効電力と無効電力の割合を一定に保つ運転）で電圧変動に十分追随しなかったこと、シャントリアクトルなど電圧制御用機器の切り替えが手動だったこと、ローカル系統の電圧制御設計が広域系統ニーズと整合していなかったこと、過電圧保護設定が適用要件から逸脱していたことなど、複数の要因が短時間に重なったと指摘した。 【情報提供：一般社団法人海外電力調査会】",
+          "score": 2.616321418462636,
+          "authority": 4,
+          "kind": "网页正文",
+          "quote": "停電に至る過程について、系統の急速な電圧上昇と電圧制御の喪失のもとで、発電出力の低下や発電設備の解列（機器保護のための自動切り離し）が重なり、スペインで電圧の不安定化と発電機の連鎖脱落が生じた。",
+          "segments": {
+            "2.3": "停電に至る過程について、系統の急速な電圧上昇と電圧制御の喪失のもとで、発電出力の低下や発電設備の解列（機器保護のための自動切り離し）が重なり、スペインで電圧の不安定化と発電機の連鎖脱落が生じた。"
+          }
+        }
+      ],
+      "audit": {
+        "code": "accepted",
+        "selected": [
+          "1.3",
+          "1.4",
+          "2.3"
+        ],
+        "available": 11,
+        "draft_source_count": 2
+      },
+      "ms": 9803,
+      "timings": {
+        "生成搜索词": 903,
+        "搜索": 586,
+        "读取1": 224,
+        "读取2": 6304,
+        "生成回答": 1209,
+        "证据审查": 572
+      }
+    }
+  },
+  {
+    "post": "有人说2024年夏季奥运会是在洛杉矶举办的。",
+    "q": "@grok 这是真的吗？",
+    "v1.3": {
+      "query": "2024年夏季奥运会 举办城市 洛杉矶 巴黎 IOC 官方",
+      "at": "2026-12-21T04:11:06+00:00",
+      "found": 10,
+      "kept": 5,
+      "tokens": 1915,
+      "models": 2,
+      "verdict": "与证据不符",
+      "msg": "国际奥委会2017年9月13日在利马第131次全会上确定：巴黎为2024年夏季奥运会举办地，洛杉矶为2028年夏季奥运会举办地。因此“2024年夏季奥运会在洛杉矶举办”的说法不实。",
+      "n": 1,
+      "parent": 0,
+      "q": "@grok 这是真的吗？",
+      "urls": [
+        "https://baijiahao.baidu.com/s?for=pc&id=1578475037284857251&wfr=spider#1",
+        "https://www.chinanews.com.cn/m/tp/hd/2017/0914/106962.shtml#1",
+        "https://tv.cctv.com/2017/09/14/VIDE4l71N0TwUCYDpzPvDHsu170914.shtml#1"
+      ]
+    },
+    "v1.4.1": {
+      "query": "2024 夏季奥运会 举办城市 洛杉矶 巴黎 IOC 官方",
+      "at": "2026-12-25T08:56:47+00:00",
+      "found": 10,
+      "kept": 4,
+      "tokens": 2869,
+      "models": 3,
+      "fetches": [
+        {
+          "domain": "library.olympics.com",
+          "status": "正文已选段"
+        },
+        {
+          "domain": "api.olympics.com.au",
+          "status": "正文已选段"
+        }
+      ],
+      "review": "模型复核与片段编号校验通过",
+      "verdict": "与证据不符",
+      "msg": "国际奥委会第131次全会于2017年9月13日确定：巴黎为2024年第33届夏季奥运会举办城市，洛杉矶为2028年第34届夏季奥运会举办城市。因此“2024年夏季奥运会在洛杉矶举办”的说法不实。",
+      "sources": [
+        {
+          "title": "IOC officially announces 2024 and 2028 Games hosts",
+          "url": "https://api.olympics.com.au/news/ioc-officially-announces-2024-and-2028-games-hosts",
+          "domain": "api.olympics.com.au",
+          "date": "日期未知",
+          "excerpt": "# IOC officially announces 2024 and 2028 Games hosts IOC officially announces 2024 and 2028 Games hosts (article) The session of the International Olympic Committee (IOC) meeting in Lima, Peru, today elected paris as host city of the Games of the XXXIII Olympiad 2024 and Los Angeles as the host city of the Games of the XXXIV Olympiad 2028. IOC: The session of the International Olympic Committee (IOC) meeting in Lima, Peru, today elected paris as host city of the Games of the XXXIII Olympiad 2024 and Los Angeles as the host city of the Games of the XXXIV Olympiad 2028. \"Congratulations to Paris 2024 and Los Angeles 2028! This historic double allocation is a ‘win-win-win’ situation for the city of Paris, the city of Los Angeles and the IOC,\" said the IOC President, Thomas Bach. With the blessing of the 130th IOC Session that met in Lausanne in July, the IOC, Los Angeles, Paris and their National Olympic Committees have been working together in order to reach the agreement that was ratified by the IOC Session today.",
+          "score": 1.8319802284240723,
+          "authority": 4,
+          "kind": "网页正文",
+          "quote": "# IOC officially announces 2024 and 2028 Games hosts IOC officially announces 2024 and 2028 Games hosts (article) The session of the International Olympic Committee (IOC) meeting in Lima, Peru, today elected paris as host city of the Games of the XXXIII Olympiad 2024 and Los Angeles as the host city of the Games of the XXXIV Olympiad 2028.",
+          "segments": {
+            "2.1": "# IOC officially announces 2024 and 2028 Games hosts IOC officially announces 2024 and 2028 Games hosts (article) The session of the International Olympic Committee (IOC) meeting in Lima, Peru, today elected paris as host city of the Games of the XXXIII Olympiad 2024 and Los Angeles as the host city of the Games of the XXXIV Olympiad 2028."
+          }
+        },
+        {
+          "title": "官宣：巴黎和洛杉矶正式成为2024和2028夏奥会主办城市",
+          "url": "https://news.cri.cn/20170914/b6675de6-8e81-8861-93b7-2c9ae8558e80.html",
+          "domain": "news.cri.cn",
+          "date": "2017-09-13",
+          "excerpt": "# 官宣：巴黎和洛杉矶正式成为2024和2028夏奥会主办城市 2017-09-14 04:50:56|来源：央视网|编辑：韩基韬 当地时间13日下午，北京时间14日凌晨，国际奥委会利马全会在分别听取了法国巴黎和美国洛杉矶的陈述报告后，集体投票通过这两座城市分别成为2024年和2028年夏奥会和残奥会举办城市。这也是最近几十年来，国际奥委会首次同时选出连续两届奥运举办城市。国际奥委会与双方分别签署了2024和2028年夏季奥运会和残奥会的主办权协议协议。 国际奥委会主席巴赫表示，考虑到只有巴黎和洛杉矶竞争2024年奥运会举办权的实际状况，将两届奥运会举办权一揽子进行分配的方案，将减少组织奥运会的成本，让奥运会更加可持续、更加可行，同时两座城市还可以共享经验，从而确保奥运会在未来的一段时期内能够更加稳定地发展。 早在今年7月，国际奥委会就在瑞士洛桑的会议上宣布了这一惠及三方的决定。因此，此间媒体分析认为，本轮奥运主办城市的遴选，可以说是一场还没有开始就已经结束了竞争，缺乏悬念揭晓的惊喜感，但是从长远来看，这为奥委会进行改革赢得了更多的时间。(央视记者 高雪)",
+          "score": 1.7782855033874512,
+          "authority": 4,
+          "kind": "搜索摘要",
+          "quote": "# 官宣：巴黎和洛杉矶正式成为2024和2028夏奥会主办城市 2017-09-14 04:50:56|来源：央视网|编辑：韩基韬 当地时间13日下午，北京时间14日凌晨，国际奥委会利马全会在分别听取了法国巴黎和美国洛杉矶的陈述报告后，集体投票通过这两座城市分别成为2024年和2028年夏奥会和残奥会举办城市。",
+          "segments": {
+            "3.1": "# 官宣：巴黎和洛杉矶正式成为2024和2028夏奥会主办城市 2017-09-14 04:50:56|来源：央视网|编辑：韩基韬 当地时间13日下午，北京时间14日凌晨，国际奥委会利马全会在分别听取了法国巴黎和美国洛杉矶的陈述报告后，集体投票通过这两座城市分别成为2024年和2028年夏奥会和残奥会举办城市。"
+          }
+        }
+      ],
+      "audit": {
+        "code": "accepted",
+        "selected": [
+          "2.1",
+          "3.1"
+        ],
+        "available": 12,
+        "draft_source_count": 2
+      },
+      "ms": 7900,
+      "timings": {
+        "生成搜索词": 537,
+        "搜索": 566,
+        "读取1": 5256,
+        "读取2": 226,
+        "生成回答": 734,
+        "证据审查": 580
+      }
+    }
+  }
+]

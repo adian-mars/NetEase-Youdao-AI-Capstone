@@ -1,0 +1,224 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';base-uri 'none'">
+<title>GamePulse · 跨平台样本对照</title>
+<style>
+body{margin:auto;max-width:1060px;padding:22px;background:#eff4f5;color:#173549;font:16px/1.65 system-ui}
+header,section,article{border-radius:15px;padding:22px;background:white;margin:12px 0}
+header{background:#103449;color:white}h1,h2,p{margin:5px 0 10px}h2{font-size:21px}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(390px,100%),1fr));gap:16px}
+a,b,output{color:#007366}small{color:#506980}div{border-top:1px solid #dde6eb;padding:10px 0;overflow-wrap:anywhere}
+textarea{box-sizing:border-box;width:100%;padding:10px;border:1px solid #abc;border-radius:9px}
+button{background:#007366;color:white;border:0;border-radius:7px;padding:10px 17px;margin:5px;cursor:pointer}
+button:disabled{opacity:.45}input{accent-color:#007366}header small{color:#ace4da}
+</style>
+<header><small>GAMEPULSE　 /　STEAM × BACKLOGGD</small><h1>跨平台样本对照</h1>
+历史周为 2026 年 12 月 10 日 08:00 至 17 日 08:00 UTC。Steam 按 UTC 展示，Backloggd 沿用页面日期。样本按话题挑选，仅作定性参考，不计入热度和盲评。</header>
+<section><h2>补充 Backloggd 样本 · 自动保存版</h2>
+<p id="storage" role="status"></p>
+打开 <a href="https://backloggd.com/games/naraka-bladepoint/reviews/" target="_blank" rel="noreferrer">永劫无间</a> 或
+<a href="https://backloggd.com/games/marvel-rivals/reviews/" target="_blank" rel="noreferrer">漫威争锋</a> 的英文评论列表，等评论出现后按 Ctrl+A、Ctrl+C。粘贴到下框，可连续追加多页。
+<p><small>导出仅含勾选的新样本，链接可能包含用户名。缺链接可右键复制 Open review 链接补填。草稿保存在当前浏览器，换浏览器、移动文件、隐私模式或清除缓存可能导致无法恢复。建议每批另存草稿。</small></p>
+<textarea rows="4" id="raw" aria-label="评论列表" placeholder="在这里按 Ctrl+V"></textarea>
+<p><small>旧版迁移：在旧页面点一下标题，按 Ctrl+A、Ctrl+C，再粘贴到这里。请核对迁移数量后再关闭旧页面。批量选择只用于导出，不代表逐条核验。</small></p>
+<button id="add">解析并追加</button><button id="all" disabled>一键全选</button><button id="none" disabled>取消全选</button><button id="save" disabled>导出选中 JSON</button>
+<p id="count" aria-live="polite"></p>
+<output id="msg"></output>
+<div><button id="backup" disabled>另存全部草稿</button> 导入草稿或导出文件 <input id="load" type="file" accept=".json">
+<p id="status" role="status"></p>
+<aside id="fallback" hidden><a id="download" download>直接下载 JSON</a>　或将下框内容全选复制到记事本，另存为 UTF-8 JSON 文件。
+<textarea id="preview" readonly rows="5" aria-label="JSON 备用文本"></textarea></aside></div>
+<div id="list"></div></section><main id="cards"></main>
+<script>
+const seed=__DATA__;
+const names={'1203220':'永劫无间','2767030':'漫威争锋'};
+function valid(s){return /^https:\/\/backloggd\.com\/u\/[\w.-]+\/review\/\d+\/?$/.test(s)}
+function parse(text,html=''){
+ const links=new Map(), rows=[];
+ for(const m of html.matchAll(/\bhref=["'](?:https:\/\/backloggd\.com)?\/u\/([\w.-]+)\/review\/(\d+)\/?["']/gi)){
+   const key=m[1].toLowerCase();
+   if(!links.has(key))links.set(key,new Set());
+   links.get(key).add('https://backloggd.com/u/'+m[1]+'/review/'+m[2]+'/');
+ }
+ const headers=[...text.matchAll(/(?:^|\n)[ \t]*([\w.-]+)\s+reviewed\s+(Naraka:\s*Bladepoint|Marvel Rivals)/gi)];
+ for(const [i,h] of headers.entries()){
+   const block=text.slice(h.index+h[0].length,headers[i+1]?.index);
+   const m=block.match(/^([\s\S]{0,160}?)\b([A-Z][a-z]{2} \d{1,2}, 20\d\d)\s+([\s\S]+?)\s+\d[\d,]*\s+Likes?\s+\d[\d,]*\s+Open review/i);
+   if(!m)continue;
+   const d=new Date(m[2]+' 00:00:00 UTC');
+   if(!Number.isFinite(+d)||d.getUTCDate()!==Number(m[2].split(' ')[1].replace(',','')))continue;
+   const urls=links.get(h[1].toLowerCase());
+   rows.push({game:/^Naraka/i.test(h[2])?'1203220':'2767030',date:d.toISOString().slice(0,10),
+    source:'Backloggd',kind:'列表摘录 · '+m[1].trim().replace(/\s+/g,' '),text:m[3].trim(),
+    url:urls?.size===1?[...urls][0]:''});
+ }
+ return rows;
+}
+function duplicate(a,b){
+ return a.url&&b.url?a.url.split('/')[6]===b.url.split('/')[6]:
+ a.game===b.game&&a.date===b.date&&a.text===b.text;
+}
+const $=id=>document.getElementById(id);
+function el(parent,tag,text=''){const e=document.createElement(tag);e.textContent=text;parent.append(e);return e}
+function row(parent,r){
+ const line=el(parent,'div');
+ el(line,'b',r.source+'　'+r.date+(r.other?' · 其他反馈':''));
+ el(line,'p',r.text);
+ el(line,'small',r.kind+'　');
+ if(r.url){const a=el(line,'a','查看原帖 ↗');a.href=r.url;a.target='_blank';a.rel='noreferrer'}
+ return line;
+}
+for(const [game,title,desc] of [
+ ['1203220','新手上手难度','同期对照 · 两边都有人提到学习成本。12 月 18 日的失望评论在窗口外，也没有给出原因。'],
+ ['2767030','和朋友一起玩','跨期参考 · 两边都有正面组队体验。Backloggd 的两条来自下一周，不能说明同期变化。']]){
+ if(!seed.length)continue;
+ const box=el($('cards'),'article');el(box,'h2',names[game]+' · '+title);el(box,'p',desc);
+ seed.filter(r=>r.game===game).sort((a,b)=>Number(!!a.other)-Number(!!b.other)).forEach(r=>row(box,r));
+}
+let clip='',original='';
+const pending=[];
+const key='GamePulse.Backloggd.draft.v2';
+let previous=null, locked=false, blobURL='';
+function snapshot(){
+ return JSON.stringify({version:2,rows:pending.map(({r,check,input})=>({r,checked:check.checked,edit:input?.value||''}))});
+}
+function persist(){
+ if(!pending.length||locked)return;
+ try{
+  const data=snapshot();
+  if(localStorage.getItem(key)!==previous){
+   locked=true;
+   $('storage').textContent='另一页面已更改草稿，已暂停自动保存。请另存全部草稿。';return;
+  }
+  localStorage.setItem(key,data);
+  if(localStorage.getItem(key)!==data)throw Error();
+  previous=data;
+  $('storage').textContent='已在本浏览器保存 '+pending.length+' 条草稿及选择状态 · '+new Date().toLocaleTimeString();
+ }catch{
+  $('storage').textContent='⚠ 浏览器存储不可用或已满。请立即另存全部草稿，核实文件后再离开。';
+ }
+}
+$('raw').onpaste=e=>{clip=e.clipboardData.getData('text/html');original=e.clipboardData.getData('text/plain').replace(/\r\n?/g,'\n')};
+function selected(){return pending.filter(x=>!x.check.disabled&&x.check.checked).map(x=>x.r)}
+function update(save=true){
+ const n=selected().length, blocked=pending.filter(x=>x.check.disabled).length;
+ $('all').disabled=n+blocked===pending.length;
+ $('none').disabled=$('save').disabled=!n;
+ $('save').textContent='导出选中 JSON ('+n+')';
+ $('count').textContent='共 '+pending.length+' 条　已选 '+n+' 条　链接待补或重复 '+blocked+' 条';
+ $('backup').disabled=!pending.length;
+ if(save){
+  persist();
+  $('fallback').hidden=true;
+  $('status').textContent='';
+ }
+}
+function toggleAll(on){
+ for(const {check} of pending)check.checked=on&&!check.disabled;
+ update();
+}
+$('all').onclick=()=>toggleAll(true);
+$('none').onclick=()=>toggleAll(false);
+function migrate(html){
+ const template=document.createElement('template');
+ template.innerHTML=html;
+ const rows=[];
+ for(const line of template.content.querySelectorAll('div')){
+  if(line.querySelector('div'))continue;
+  const header=line.querySelector('b,strong')?.textContent.trim()||'';
+  const date=header.match(/^Backloggd\s+(\d{4}-\d\d-\d\d)$/)?.[1];
+  const game=line.textContent.match(/(永劫无间|漫威争锋)\s*·\s*(?:已核对|选择导出)/)?.[1];
+  const text=line.querySelector('p')?.textContent.trim();
+  const link=line.querySelector('a[href]')?.getAttribute('href')||'';
+  if(!date||!game||!text)continue;
+  rows.push({source:'Backloggd',game:game==='永劫无间'?'1203220':'2767030',date,text,
+   kind:line.querySelector('small')?.textContent.trim()||'列表摘录',url:valid(link)?link:''});
+ }
+ return rows;
+}
+$('add').onclick=()=>{
+ const raw=$('raw'), html=raw.value===original?clip:'';
+ const old=/已核对|选择导出|跨平台样本对照/.test(raw.value)&&raw.value.includes('解析并追加');
+ const rows=old?migrate(html):parse(raw.value,html);
+ const added=append(rows.map(r=>({r})));
+ $('msg').textContent=rows.length?'识别 '+rows.length+' 条，新增 '+added+' 条，其余重复。':'请保留英文日期、Likes 和 Open review，重新复制列表。';
+ if(old&&!rows.length)$('msg').textContent='未能读取旧页格式，请保留旧页，用 Ctrl+V 粘贴带格式的整页，或从原网站复制。';
+ if(rows.length){raw.value='';clip=original=''}
+ update();
+};
+function append(entries){
+ let added=0;
+ for(const {r,checked,edit} of entries){
+  if(seed.some(x=>duplicate(r,x))||pending.some(x=>duplicate(r,x.r)))continue;
+  added++;
+  const line=row($('list'),r);
+  const label=el(line,'label','　'+names[r.game]+' · 选择导出 ');
+  const check=el(label,'input');check.type='checkbox';check.onchange=update;
+  let input;
+  if(!r.url){
+   const url=el(line,'input');url.placeholder='补填原帖链接';url.style.width='60%';check.disabled=true;
+   input=url;url.value=edit||'';
+   url.oninput=()=>{
+    const candidate={...r,url:url.value.trim()};
+    check.disabled=!valid(candidate.url)||seed.some(x=>duplicate(candidate,x))||pending.some(x=>x.r!==r&&duplicate(candidate,x.r));
+    r.url=check.disabled?'':candidate.url;
+    if(check.disabled)check.checked=false;
+    url.setCustomValidity(check.disabled?'链接不合法或已重复':'');update();
+   };
+  }
+  check.checked=!!checked&&!check.disabled;
+  pending.push({r,check,input});
+ }
+ return added;
+}
+function restore(data){
+ const obj=JSON.parse(data);
+ const entries=Array.isArray(obj)?obj.map(r=>({r,checked:true})):obj.version===2?obj.rows:null;
+ if(!Array.isArray(entries)||!entries.every(({r})=>r&&r.source==='Backloggd'&&
+   Object.hasOwn(names,r.game)&&/^\d{4}-\d\d-\d\d$/.test(r.date)&&typeof r.text==='string'&&
+   typeof r.url==='string'&&(!r.url||valid(r.url))))throw Error('Invalid data');
+ return append(entries);
+}
+$('load').onchange=async e=>{
+ const file=e.target.files[0];if(!file)return;
+ try{
+  const n=restore(await file.text());update();
+  $('msg').textContent='导入新增 '+n+' 条，已跳过重复项。';
+ }catch{$('msg').textContent='导入失败，请检查是否为本工具导出的 JSON。'}
+ e.target.value='';
+};
+async function saveFile(backup){
+ const count=backup?pending.length:selected().length;
+ if(!count)return;
+ const data=backup?snapshot():JSON.stringify(selected(),null,2);
+ const name=backup?'Backloggd_draft.json':'Backloggd_samples.json';
+ const status=$('status'),a=$('download');
+ $('preview').value=data;$('fallback').hidden=false;
+ status.textContent='已准备 '+count+' 条。若未出现保存窗口，请点击下方下载链接或复制文本。';
+ if(blobURL)URL.revokeObjectURL(blobURL);
+ a.download=name;a.textContent='下载 '+name;
+ a.href=blobURL=URL.createObjectURL(new Blob([data],{type:'application/json'}));
+ try{
+  if(typeof showSaveFilePicker!=='function'){
+   a.click();status.textContent='已请求下载 '+count+' 条，无法确认是否写入。请按 Ctrl+J 检查，或复制下方文本。';return;
+  }
+  const handle=await showSaveFilePicker({suggestedName:name,types:[{description:'JSON',accept:{'application/json':['.json']}}]});
+  const stream=await handle.createWritable();
+  await stream.write(data);await stream.close();
+  if(await (await handle.getFile()).text()!==data)throw Error('verify');
+  status.textContent='已写入并回读核对 '+count+' 条 · '+handle.name;
+ }catch(e){
+  status.textContent=(e.name==='AbortError'?'已取消保存。':'无法确认文件写入。')+'可用下方链接下载或复制文本。';
+ }
+}
+$('save').onclick=()=>saveFile(false);
+$('backup').onclick=()=>saveFile(true);
+try{
+ previous=localStorage.getItem(key);
+ const n=previous?restore(previous):0;
+ $('storage').textContent=n?'已恢复 '+n+' 条草稿及选择状态。':'解析后将尝试自动保存，请留意此处提示。';
+}catch{
+ locked=true;
+ $('storage').textContent='⚠ 无法使用本地草稿。请另存全部草稿，确认文件后再离开。';
+};
+update(false);
+</script></html>

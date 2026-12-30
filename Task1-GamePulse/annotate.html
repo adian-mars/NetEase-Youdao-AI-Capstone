@@ -1,0 +1,53 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline';connect-src 'none'"><title>GamePulse · 评论盲标</title>
+<style>
+*{box-sizing:border-box}body{background:#eff4f6;color:#173543;font:16px/1.6 system-ui;margin:0}main{max-width:680px;margin:auto;padding:16px}header,footer{display:flex;align-items:center;justify-content:space-between;gap:7px}b{color:#09766b}progress{width:100%;accent-color:#08796f}article{padding:16px;border-radius:16px;background:white;margin:12px 0;box-shadow:0 4px 20px #14374809}small,details{color:#486478;font-size:14px}p{white-space:pre-wrap;overflow-wrap:anywhere}button,input,select{font:inherit;min-height:44px;border-radius:9px;color:inherit;background:white;border:1px solid #c3d3dc;padding:8px;max-width:100%}input,select{width:100%}button{cursor:pointer}button.on,.main{background:#086e66;color:white}h3{font-size:15px;margin:14px 0 6px}.choices{display:flex;gap:5px;flex-wrap:wrap}.choices button{flex:auto;font-size:15px}footer{position:sticky;bottom:0;padding:10px 0;background:#eff4f6}#msg{color:#994410}#export{font-weight:bold}summary{cursor:pointer}button:disabled{opacity:.45}
+</style>
+<main><header><strong>GamePulse · 盲标</strong><button id="export">导出进度</button></header>
+<small id="count"></small><progress id="bar"></progress>
+<details><summary>标注规则与示例</summary>只看原文，不猜作者意图。只有一个明确议题选单一话题，涉及多个独立问题选多话题，广告选无关，只有“好玩”“垃圾”等选无法判断。情绪可独立判断，褒贬并存选混合。例：“排队太久，希望显示时间”选单一话题、排队等待、负面，诉求填“显示预计时间”。同一件事请沿用同一个主题名。只有明确请求才写诉求。看不懂可标无法判断和未知。请勿公开传播原文。</details>
+<article><header><b id="game"></b><small id="pos"></small></header><p id="body"></p></article>
+<article><h3>讨论范围</h3><div id="state" class="choices"></div>
+<div id="topic"><h3>主题</h3><select id="choice" aria-label="主题"><option value="">请选择</option></select><input id="custom" placeholder="填写具体事件，同类事件名称保持一致" maxlength="100"></div>
+<h3>玩家情绪</h3><div id="mood" class="choices"></div>
+<h3>明确诉求（可空）</h3><input id="need" maxlength="250" placeholder="原文未提出诉求就留空"><div id="msg" role="status"></div></article>
+<footer><button id="prev">上一条</button><button id="next">跳过</button><button id="save" class="main">保存并继续</button></footer>
+<small>答卷仅含编号、版本、标签和用时。未保存的当前题不会导出。移动设备若无法下载，请使用下方文本复制。</small>
+<details id="backup"><summary>复制答卷 / 恢复进度</summary><textarea id="raw" style="width:100%" rows="5" placeholder="导出时自动填入，也可以粘贴之前的答卷"></textarea><button id="restore">恢复已填标签</button></details>
+</main>
+<script>
+const data=__PAYLOAD__, $=id=>document.getElementById(id),items=data.items,topics=['性能优化','社区氛围','游戏崩溃','网络延迟','排队等待','对局公平','机器人','付费定价','作弊','平衡性','其他（自行填写）'];
+let answers={},idx=0,draft={},start=0,volatile=false;
+const key=n=>'gp.review.'+data.campaign+'.'+n;
+for(const name of topics)$('choice').add(new Option(name,name));
+for(const r of items){try{const a=JSON.parse(localStorage.getItem(key(r.n)));if(a&&a.rev===r.rev)answers[r.n]=a}catch{volatile=true}}
+function persist(a){answers[a.n]=a;try{localStorage.setItem(key(a.n),JSON.stringify(a))}catch{volatile=true}}
+function paint(){
+ for(const k of ['state','mood']){const el=$(k);el.replaceChildren();for(const v of data[k+'s']){const b=document.createElement('button');b.textContent=v;b.className=draft[k]===v?'on':'';b.onclick=()=>{draft[k]=v;paint()};el.append(b)}}
+ $('topic').hidden=draft.state!=='单一话题';$('custom').hidden=$('choice').value!==topics.at(-1)
+}
+function show(i){
+ idx=(i+items.length)%items.length;const r=items[idx];draft={...answers[r.n]};start=Date.now();
+ $('game').textContent=r.game;$('pos').textContent=(idx+1)+' / '+items.length;
+ $('count').textContent=(items.length===30?'试标':data.split==='dev'?'开发集':'留出集')+' · 已保存 '+Object.keys(answers).length+' / '+items.length;
+ $('bar').max=items.length;$('bar').value=Object.keys(answers).length;
+ $('body').textContent=r.text;$('need').value=draft.need||'';$('choice').value=draft.event?(topics.includes(draft.event)?draft.event:topics.at(-1)):'';
+ $('custom').value=draft.event||'';$('msg').textContent=volatile?'浏览器存储不可用，请及时导出。':'';paint();window.scrollTo(0,0)
+}
+$('choice').onchange=()=>{$('custom').value='';paint()};
+$('prev').onclick=()=>show(idx-1);$('next').onclick=()=>show(idx+1);
+$('save').onclick=()=>{
+ const r=items[idx],event=draft.state==='单一话题'?($('choice').value===topics.at(-1)?$('custom').value.trim():$('choice').value):'';
+ if(!draft.state||!draft.mood||(draft.state==='单一话题'&&!event))return $('msg').textContent='请选好讨论范围、情绪和适用的主题。';
+ persist({n:r.n,rev:r.rev,state:draft.state,mood:draft.mood,event,need:$('need').value.trim(),seconds:(draft.seconds||0)+Math.round((Date.now()-start)/1000)});
+ const next=items.findIndex((x,j)=>j>idx&&!answers[x.n]),missing=items.findIndex(x=>!answers[x.n]);show(next>=0?next:missing>=0?missing:idx);
+ if(missing<0){$('msg').textContent='本批已完成，请点击右上角导出进度。';$('export').className='main'}
+};
+$('export').onclick=()=>{
+ const text=JSON.stringify({campaign:data.campaign,split:data.split,stamp:data.stamp,answers:Object.values(answers)});
+ $('raw').value=text;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));a.download='GP-'+data.split+'-'+items.length+'-'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+};
+$('restore').onclick=()=>{try{const o=JSON.parse($('raw').value);if(o.campaign!==data.campaign||o.split!==data.split||!Array.isArray(o.answers))throw Error();
+ const valid=o.answers.filter(a=>items.some(x=>x.n===a.n&&x.rev===a.rev)&&data.states.includes(a.state)&&data.moods.includes(a.mood)&&!answers[a.n]);
+ if(!valid.length)return alert('没有可新增的匹配记录');valid.forEach(persist);show(Math.max(0,items.findIndex(r=>!answers[r.n])))}catch{alert('请检查答卷版本和格式')}};
+show(Math.max(0,items.findIndex(x=>!answers[x.n])))
+</script></html>

@@ -1,0 +1,181 @@
+﻿doc,language,query,method,reference,rank_or_zero,first,second
+1,CN,哪个客户可以使用这条视频？,keyword,授权客户为蓝海发行。,1,授权客户为蓝海发行。,客户在日本设有办公室。
+1,CN,哪个客户可以使用这条视频？,bge,授权客户为蓝海发行。,1,授权客户为蓝海发行。,客户在日本设有办公室。
+1,CN,哪个客户可以使用这条视频？,hybrid,授权客户为蓝海发行。,1,授权客户为蓝海发行。,客户在日本设有办公室。
+1,CN,广告可以在哪些国家或地区投放？,keyword,投放地区限日本。,1,投放地区限日本。,客户在日本设有办公室。
+1,CN,广告可以在哪些国家或地区投放？,bge,投放地区限日本。,1,投放地区限日本。,客户在日本设有办公室。
+1,CN,广告可以在哪些国家或地区投放？,hybrid,投放地区限日本。,1,投放地区限日本。,客户在日本设有办公室。
+1,CN,推广许可何时生效、到哪一天结束？,keyword,授权有效期为1月1日至14日。,1,授权有效期为1月1日至14日。,
+1,CN,推广许可何时生效、到哪一天结束？,bge,授权有效期为1月1日至14日。,1,授权有效期为1月1日至14日。,初稿须在12月18日前交付。
+1,CN,推广许可何时生效、到哪一天结束？,hybrid,授权有效期为1月1日至14日。,1,授权有效期为1月1日至14日。,初稿须在12月18日前交付。
+1,CN,是否允许重新剪辑或改编视频？,keyword,二剪须另行书面确认。,1,二剪须另行书面确认。,剪辑师由达人自行聘请。
+1,CN,是否允许重新剪辑或改编视频？,bge,二剪须另行书面确认。,2,剪辑师由达人自行聘请。,二剪须另行书面确认。
+1,CN,是否允许重新剪辑或改编视频？,hybrid,二剪须另行书面确认。,2,剪辑师由达人自行聘请。,二剪须另行书面确认。
+1,CN,哪个广告账户可以加热原帖？,keyword,加热账户为JP-01。,1,加热账户为JP-01。,
+1,CN,哪个广告账户可以加热原帖？,bge,加热账户为JP-01。,1,加热账户为JP-01。,授权客户为蓝海发行。
+1,CN,哪个广告账户可以加热原帖？,hybrid,加热账户为JP-01。,1,加热账户为JP-01。,授权客户为蓝海发行。
+2,CN,哪个客户可以使用这条视频？,keyword,仅星云互动可将成片用于商业推广。,0,,
+2,CN,哪个客户可以使用这条视频？,bge,仅星云互动可将成片用于商业推广。,2,仅可面向新加坡境内受众购买流量。,仅星云互动可将成片用于商业推广。
+2,CN,哪个客户可以使用这条视频？,hybrid,仅星云互动可将成片用于商业推广。,2,仅可面向新加坡境内受众购买流量。,仅星云互动可将成片用于商业推广。
+2,CN,广告可以在哪些国家或地区投放？,keyword,仅可面向新加坡境内受众购买流量。,0,创作者居住在日本。,
+2,CN,广告可以在哪些国家或地区投放？,bge,仅可面向新加坡境内受众购买流量。,1,仅可面向新加坡境内受众购买流量。,仅星云互动可将成片用于商业推广。
+2,CN,广告可以在哪些国家或地区投放？,hybrid,仅可面向新加坡境内受众购买流量。,1,仅可面向新加坡境内受众购买流量。,仅星云互动可将成片用于商业推广。
+2,CN,推广许可何时生效、到哪一天结束？,keyword,从双方签署之日算起，满四周自动失效。,0,发票有效期为30天。,
+2,CN,推广许可何时生效、到哪一天结束？,bge,从双方签署之日算起，满四周自动失效。,1,从双方签署之日算起，满四周自动失效。,发票有效期为30天。
+2,CN,推广许可何时生效、到哪一天结束？,hybrid,从双方签署之日算起，满四周自动失效。,2,发票有效期为30天。,从双方签署之日算起，满四周自动失效。
+2,CN,是否允许重新剪辑或改编视频？,keyword,须保持成片原貌，禁止删减镜头。,0,,
+2,CN,是否允许重新剪辑或改编视频？,bge,须保持成片原貌，禁止删减镜头。,1,须保持成片原貌，禁止删减镜头。,仅可面向新加坡境内受众购买流量。
+2,CN,是否允许重新剪辑或改编视频？,hybrid,须保持成片原貌，禁止删减镜头。,1,须保持成片原貌，禁止删减镜头。,仅可面向新加坡境内受众购买流量。
+2,CN,哪个广告账户可以加热原帖？,keyword,只接受由SG88发起的原帖推广。,0,款项汇入收款账户SG90。,
+2,CN,哪个广告账户可以加热原帖？,bge,只接受由SG88发起的原帖推广。,1,只接受由SG88发起的原帖推广。,仅星云互动可将成片用于商业推广。
+2,CN,哪个广告账户可以加热原帖？,hybrid,只接受由SG88发起的原帖推广。,1,只接受由SG88发起的原帖推广。,仅星云互动可将成片用于商业推广。
+3,CN,哪个客户可以使用这条视频？,keyword,委托方青松游戏独享本次使用许可。,0,代理商不得向客户收取剪辑费。,
+3,CN,哪个客户可以使用这条视频？,bge,委托方青松游戏独享本次使用许可。,3,本次素材共计三十秒。,代理商不得向客户收取剪辑费。
+3,CN,哪个客户可以使用这条视频？,hybrid,委托方青松游戏独享本次使用许可。,3,代理商不得向客户收取剪辑费。,本次素材共计三十秒。
+3,CN,广告可以在哪些国家或地区投放？,keyword,覆盖港澳两地，不含其他区域。,0,,
+3,CN,广告可以在哪些国家或地区投放？,bge,覆盖港澳两地，不含其他区域。,1,覆盖港澳两地，不含其他区域。,推广自首发日算起持续三十个自然日。
+3,CN,广告可以在哪些国家或地区投放？,hybrid,覆盖港澳两地，不含其他区域。,1,覆盖港澳两地，不含其他区域。,推广自首发日算起持续三十个自然日。
+3,CN,推广许可何时生效、到哪一天结束？,keyword,推广自首发日算起持续三十个自然日。,0,,
+3,CN,推广许可何时生效、到哪一天结束？,bge,推广自首发日算起持续三十个自然日。,1,推广自首发日算起持续三十个自然日。,媒体端仅放行HK9名下的付费推送。
+3,CN,推广许可何时生效、到哪一天结束？,hybrid,推广自首发日算起持续三十个自然日。,1,推广自首发日算起持续三十个自然日。,媒体端仅放行HK9名下的付费推送。
+3,CN,是否允许重新剪辑或改编视频？,keyword,可截取片段但不可替换配音。,0,代理商不得向客户收取剪辑费。,
+3,CN,是否允许重新剪辑或改编视频？,bge,可截取片段但不可替换配音。,1,可截取片段但不可替换配音。,代理商不得向客户收取剪辑费。
+3,CN,是否允许重新剪辑或改编视频？,hybrid,可截取片段但不可替换配音。,2,代理商不得向客户收取剪辑费。,可截取片段但不可替换配音。
+3,CN,哪个广告账户可以加热原帖？,keyword,媒体端仅放行HK9名下的付费推送。,0,项目群账号为HK8。,
+3,CN,哪个广告账户可以加热原帖？,bge,媒体端仅放行HK9名下的付费推送。,1,媒体端仅放行HK9名下的付费推送。,项目群账号为HK8。
+3,CN,哪个广告账户可以加热原帖？,hybrid,媒体端仅放行HK9名下的付费推送。,2,项目群账号为HK8。,媒体端仅放行HK9名下的付费推送。
+4,CN,哪个客户可以使用这条视频？,keyword,本订单明确的广告主为白鹭科技。,2,广告账户余额由客户承担。,本订单明确的广告主为白鹭科技。
+4,CN,哪个客户可以使用这条视频？,bge,本订单明确的广告主为白鹭科技。,1,本订单明确的广告主为白鹭科技。,广告账户余额由客户承担。
+4,CN,哪个客户可以使用这条视频？,hybrid,本订单明确的广告主为白鹭科技。,1,本订单明确的广告主为白鹭科技。,广告账户余额由客户承担。
+4,CN,广告可以在哪些国家或地区投放？,keyword,只对韩国市场开放。,1,只对韩国市场开放。,
+4,CN,广告可以在哪些国家或地区投放？,bge,只对韩国市场开放。,2,广告账户余额由客户承担。,只对韩国市场开放。
+4,CN,广告可以在哪些国家或地区投放？,hybrid,只对韩国市场开放。,1,只对韩国市场开放。,广告账户余额由客户承担。
+4,CN,推广许可何时生效、到哪一天结束？,keyword,本次买量窗口从三月一日持续至四月一日。,0,,
+4,CN,推广许可何时生效、到哪一天结束？,bge,本次买量窗口从三月一日持续至四月一日。,2,发布时间暂定三月一日。,本次买量窗口从三月一日持续至四月一日。
+4,CN,推广许可何时生效、到哪一天结束？,hybrid,本次买量窗口从三月一日持续至四月一日。,2,发布时间暂定三月一日。,本次买量窗口从三月一日持续至四月一日。
+4,CN,是否允许重新剪辑或改编视频？,keyword,不允许制作衍生版本。,0,,
+4,CN,是否允许重新剪辑或改编视频？,bge,不允许制作衍生版本。,1,不允许制作衍生版本。,发布时间暂定三月一日。
+4,CN,是否允许重新剪辑或改编视频？,hybrid,不允许制作衍生版本。,1,不允许制作衍生版本。,发布时间暂定三月一日。
+4,CN,哪个广告账户可以加热原帖？,keyword,仅KR2账号获准投流。,2,广告账户余额由客户承担。,仅KR2账号获准投流。
+4,CN,哪个广告账户可以加热原帖？,bge,仅KR2账号获准投流。,3,广告账户余额由客户承担。,本订单明确的广告主为白鹭科技。
+4,CN,哪个广告账户可以加热原帖？,hybrid,仅KR2账号获准投流。,2,广告账户余额由客户承担。,仅KR2账号获准投流。
+5,CN,哪个客户可以使用这条视频？,keyword,可投放本片的主体仅为海岸公司。,1,可投放本片的主体仅为海岸公司。,
+5,CN,哪个客户可以使用这条视频？,bge,可投放本片的主体仅为海岸公司。,2,有权推广原视频的账户是CA2。,可投放本片的主体仅为海岸公司。
+5,CN,哪个客户可以使用这条视频？,hybrid,可投放本片的主体仅为海岸公司。,1,可投放本片的主体仅为海岸公司。,有权推广原视频的账户是CA2。
+5,CN,广告可以在哪些国家或地区投放？,keyword,—,0,日本市场团队负责校对。,拍摄地点为美国。
+5,CN,广告可以在哪些国家或地区投放？,bge,—,0,可投放本片的主体仅为海岸公司。,有权推广原视频的账户是CA2。
+5,CN,广告可以在哪些国家或地区投放？,hybrid,—,0,可投放本片的主体仅为海岸公司。,日本市场团队负责校对。
+5,CN,推广许可何时生效、到哪一天结束？,keyword,活动许可截至六月三十日。,2,剪辑交付日期为五月十日。,活动许可截至六月三十日。
+5,CN,推广许可何时生效、到哪一天结束？,bge,活动许可截至六月三十日。,1,活动许可截至六月三十日。,有权推广原视频的账户是CA2。
+5,CN,推广许可何时生效、到哪一天结束？,hybrid,活动许可截至六月三十日。,1,活动许可截至六月三十日。,有权推广原视频的账户是CA2。
+5,CN,是否允许重新剪辑或改编视频？,keyword,可修改开头三秒。,2,剪辑交付日期为五月十日。,可修改开头三秒。
+5,CN,是否允许重新剪辑或改编视频？,bge,可修改开头三秒。,1,可修改开头三秒。,有权推广原视频的账户是CA2。
+5,CN,是否允许重新剪辑或改编视频？,hybrid,可修改开头三秒。,1,可修改开头三秒。,剪辑交付日期为五月十日。
+5,CN,哪个广告账户可以加热原帖？,keyword,有权推广原视频的账户是CA2。,1,有权推广原视频的账户是CA2。,
+5,CN,哪个广告账户可以加热原帖？,bge,有权推广原视频的账户是CA2。,1,有权推广原视频的账户是CA2。,可修改开头三秒。
+5,CN,哪个广告账户可以加热原帖？,hybrid,有权推广原视频的账户是CA2。,1,有权推广原视频的账户是CA2。,可修改开头三秒。
+6,CN,哪个客户可以使用这条视频？,keyword,本片仅授予远山工作室用于宣传。,0,客户须承担广告账户相关费用。,
+6,CN,哪个客户可以使用这条视频？,bge,本片仅授予远山工作室用于宣传。,3,客户须承担广告账户相关费用。,联系账号为UK22。
+6,CN,哪个客户可以使用这条视频？,hybrid,本片仅授予远山工作室用于宣传。,3,客户须承担广告账户相关费用。,联系账号为UK22。
+6,CN,广告可以在哪些国家或地区投放？,keyword,可投范围调整为英国全境。,0,,
+6,CN,广告可以在哪些国家或地区投放？,bge,可投范围调整为英国全境。,1,可投范围调整为英国全境。,客户须承担广告账户相关费用。
+6,CN,广告可以在哪些国家或地区投放？,hybrid,可投范围调整为英国全境。,1,可投范围调整为英国全境。,客户须承担广告账户相关费用。
+6,CN,推广许可何时生效、到哪一天结束？,keyword,原期限不变，仍至八月底届满。,1,原期限不变，仍至八月底届满。,
+6,CN,推广许可何时生效、到哪一天结束？,bge,原期限不变，仍至八月底届满。,1,原期限不变，仍至八月底届满。,客户须承担广告账户相关费用。
+6,CN,推广许可何时生效、到哪一天结束？,hybrid,原期限不变，仍至八月底届满。,1,原期限不变，仍至八月底届满。,客户须承担广告账户相关费用。
+6,CN,是否允许重新剪辑或改编视频？,keyword,—,0,剪辑样片应在七月交付。,
+6,CN,是否允许重新剪辑或改编视频？,bge,—,0,剪辑样片应在七月交付。,本片仅授予远山工作室用于宣传。
+6,CN,是否允许重新剪辑或改编视频？,hybrid,—,0,剪辑样片应在七月交付。,本片仅授予远山工作室用于宣传。
+6,CN,哪个广告账户可以加热原帖？,keyword,—,0,联系账号为UK22。,客户须承担广告账户相关费用。
+6,CN,哪个广告账户可以加热原帖？,bge,—,0,客户须承担广告账户相关费用。,联系账号为UK22。
+6,CN,哪个广告账户可以加热原帖？,hybrid,—,0,客户须承担广告账户相关费用。,联系账号为UK22。
+7,EN,哪个客户可以使用这条视频？,keyword,The sole licensee is Pine Games.,2,The client pays within 30 days.,The sole licensee is Pine Games.
+7,EN,哪个客户可以使用这条视频？,bge,The sole licensee is Pine Games.,7,The client pays within 30 days.,Paid usage is valid until 14 January.
+7,EN,哪个客户可以使用这条视频？,hybrid,The sole licensee is Pine Games.,4,The client pays within 30 days.,Paid usage is valid until 14 January.
+7,EN,广告可以在哪些国家或地区投放？,keyword,Ad territory is limited to Japan.,1,Ad territory is limited to Japan.,Paid usage is valid until 14 January.
+7,EN,广告可以在哪些国家或地区投放？,bge,Ad territory is limited to Japan.,1,Ad territory is limited to Japan.,Boosting is restricted to ad account JP-01.
+7,EN,广告可以在哪些国家或地区投放？,hybrid,Ad territory is limited to Japan.,1,Ad territory is limited to Japan.,Paid usage is valid until 14 January.
+7,EN,推广许可何时生效、到哪一天结束？,keyword,Paid usage is valid until 14 January.,1,Paid usage is valid until 14 January.,
+7,EN,推广许可何时生效、到哪一天结束？,bge,Paid usage is valid until 14 January.,1,Paid usage is valid until 14 January.,The client pays within 30 days.
+7,EN,推广许可何时生效、到哪一天结束？,hybrid,Paid usage is valid until 14 January.,1,Paid usage is valid until 14 January.,The client pays within 30 days.
+7,EN,是否允许重新剪辑或改编视频？,keyword,No edits are permitted.,1,No edits are permitted.,The editor works from Singapore.
+7,EN,是否允许重新剪辑或改编视频？,bge,No edits are permitted.,1,No edits are permitted.,Paid usage is valid until 14 January.
+7,EN,是否允许重新剪辑或改编视频？,hybrid,No edits are permitted.,1,No edits are permitted.,The editor works from Singapore.
+7,EN,哪个广告账户可以加热原帖？,keyword,Boosting is restricted to ad account JP-01.,1,Boosting is restricted to ad account JP-01.,
+7,EN,哪个广告账户可以加热原帖？,bge,Boosting is restricted to ad account JP-01.,1,Boosting is restricted to ad account JP-01.,Paid usage is valid until 14 January.
+7,EN,哪个广告账户可以加热原帖？,hybrid,Boosting is restricted to ad account JP-01.,1,Boosting is restricted to ad account JP-01.,Paid usage is valid until 14 January.
+8,EN,哪个客户可以使用这条视频？,keyword,Only Amber Studio may promote this footage.,0,The editor invoices the client.,
+8,EN,哪个客户可以使用这条视频？,bge,Only Amber Studio may promote this footage.,2,The editor invoices the client.,Only Amber Studio may promote this footage.
+8,EN,哪个客户可以使用这条视频？,hybrid,Only Amber Studio may promote this footage.,2,The editor invoices the client.,Only Amber Studio may promote this footage.
+8,EN,广告可以在哪些国家或地区投放？,keyword,Distribution is confined to viewers in Canada.,0,Production takes place in Japan.,
+8,EN,广告可以在哪些国家或地区投放？,bge,Distribution is confined to viewers in Canada.,2,Only Amber Studio may promote this footage.,Distribution is confined to viewers in Canada.
+8,EN,广告可以在哪些国家或地区投放？,hybrid,Distribution is confined to viewers in Canada.,2,Only Amber Studio may promote this footage.,Distribution is confined to viewers in Canada.
+8,EN,推广许可何时生效、到哪一天结束？,keyword,Permission lapses six weeks after publication.,0,,
+8,EN,推广许可何时生效、到哪一天结束？,bge,Permission lapses six weeks after publication.,1,Permission lapses six weeks after publication.,Only Amber Studio may promote this footage.
+8,EN,推广许可何时生效、到哪一天结束？,hybrid,Permission lapses six weeks after publication.,1,Permission lapses six weeks after publication.,Only Amber Studio may promote this footage.
+8,EN,是否允许重新剪辑或改编视频？,keyword,Keep every frame intact and do not change the soundtrack.,0,The editor invoices the client.,
+8,EN,是否允许重新剪辑或改编视频？,bge,Keep every frame intact and do not change the soundtrack.,1,Keep every frame intact and do not change the soundtrack.,Only Amber Studio may promote this footage.
+8,EN,是否允许重新剪辑或改编视频？,hybrid,Keep every frame intact and do not change the soundtrack.,1,Keep every frame intact and do not change the soundtrack.,Only Amber Studio may promote this footage.
+8,EN,哪个广告账户可以加热原帖？,keyword,Only CA19 may sponsor the original post.,0,The billing account is CA91.,
+8,EN,哪个广告账户可以加热原帖？,bge,Only CA19 may sponsor the original post.,2,Only Amber Studio may promote this footage.,Only CA19 may sponsor the original post.
+8,EN,哪个广告账户可以加热原帖？,hybrid,Only CA19 may sponsor the original post.,3,The billing account is CA91.,Only Amber Studio may promote this footage.
+9,EN,哪个客户可以使用这条视频？,keyword,Use of the clip is granted exclusively to Lake Ltd.,0,,
+9,EN,哪个客户可以使用这条视频？,bge,Use of the clip is granted exclusively to Lake Ltd.,2,The creator links a personal account for notifications.,Use of the clip is granted exclusively to Lake Ltd.
+9,EN,哪个客户可以使用这条视频？,hybrid,Use of the clip is granted exclusively to Lake Ltd.,2,The creator links a personal account for notifications.,Use of the clip is granted exclusively to Lake Ltd.
+9,EN,广告可以在哪些国家或地区投放？,keyword,Campaigns may run in France and Belgium only.,0,,
+9,EN,广告可以在哪些国家或地区投放？,bge,Campaigns may run in France and Belgium only.,1,Campaigns may run in France and Belgium only.,The agency pays all editing fees.
+9,EN,广告可以在哪些国家或地区投放？,hybrid,Campaigns may run in France and Belgium only.,1,Campaigns may run in France and Belgium only.,The agency pays all editing fees.
+9,EN,推广许可何时生效、到哪一天结束？,keyword,The flight runs from May 2 through May 20.,0,The contract term for payments is 60 days.,
+9,EN,推广许可何时生效、到哪一天结束？,bge,The flight runs from May 2 through May 20.,2,The contract term for payments is 60 days.,The flight runs from May 2 through May 20.
+9,EN,推广许可何时生效、到哪一天结束？,hybrid,The flight runs from May 2 through May 20.,2,The contract term for payments is 60 days.,The flight runs from May 2 through May 20.
+9,EN,是否允许重新剪辑或改编视频？,keyword,Shorter versions require prior sign-off.,0,The agency pays all editing fees.,
+9,EN,是否允许重新剪辑或改编视频？,bge,Shorter versions require prior sign-off.,1,Shorter versions require prior sign-off.,The agency pays all editing fees.
+9,EN,是否允许重新剪辑或改编视频？,hybrid,Shorter versions require prior sign-off.,2,The agency pays all editing fees.,Shorter versions require prior sign-off.
+9,EN,哪个广告账户可以加热原帖？,keyword,FR78 is the only profile cleared for paid amplification.,0,The creator links a personal account for notifications.,
+9,EN,哪个广告账户可以加热原帖？,bge,FR78 is the only profile cleared for paid amplification.,4,The creator links a personal account for notifications.,The agency pays all editing fees.
+9,EN,哪个广告账户可以加热原帖？,hybrid,FR78 is the only profile cleared for paid amplification.,4,The creator links a personal account for notifications.,The agency pays all editing fees.
+10,EN,哪个客户可以使用这条视频？,keyword,The advertiser of record is Northlight.,1,The advertiser of record is Northlight.,The client must confirm the delivery date.
+10,EN,哪个客户可以使用这条视频？,bge,The advertiser of record is Northlight.,3,The client must confirm the delivery date.,The channel owner enabled AU04 for partnership ads.
+10,EN,哪个客户可以使用这条视频？,hybrid,The advertiser of record is Northlight.,3,The client must confirm the delivery date.,The channel owner enabled AU04 for partnership ads.
+10,EN,广告可以在哪些国家或地区投放？,keyword,No paid distribution outside Australia.,0,,
+10,EN,广告可以在哪些国家或地区投放？,bge,No paid distribution outside Australia.,3,The advertiser of record is Northlight.,The channel owner enabled AU04 for partnership ads.
+10,EN,广告可以在哪些国家或地区投放？,hybrid,No paid distribution outside Australia.,3,The advertiser of record is Northlight.,The channel owner enabled AU04 for partnership ads.
+10,EN,推广许可何时生效、到哪一天结束？,keyword,Rights lapse at midnight on 30 June.,0,Bank account details expire in July.,
+10,EN,推广许可何时生效、到哪一天结束？,bge,Rights lapse at midnight on 30 June.,1,Rights lapse at midnight on 30 June.,The client must confirm the delivery date.
+10,EN,推广许可何时生效、到哪一天结束？,hybrid,Rights lapse at midnight on 30 June.,2,Bank account details expire in July.,Rights lapse at midnight on 30 June.
+10,EN,是否允许重新剪辑或改编视频？,keyword,Cropping is fine but replacing voiceover is forbidden.,0,An Australian editor will deliver three cuts.,
+10,EN,是否允许重新剪辑或改编视频？,bge,Cropping is fine but replacing voiceover is forbidden.,1,Cropping is fine but replacing voiceover is forbidden.,An Australian editor will deliver three cuts.
+10,EN,是否允许重新剪辑或改编视频？,hybrid,Cropping is fine but replacing voiceover is forbidden.,1,Cropping is fine but replacing voiceover is forbidden.,An Australian editor will deliver three cuts.
+10,EN,哪个广告账户可以加热原帖？,keyword,The channel owner enabled AU04 for partnership ads.,0,Bank account details expire in July.,
+10,EN,哪个广告账户可以加热原帖？,bge,The channel owner enabled AU04 for partnership ads.,2,The advertiser of record is Northlight.,The channel owner enabled AU04 for partnership ads.
+10,EN,哪个广告账户可以加热原帖？,hybrid,The channel owner enabled AU04 for partnership ads.,3,The advertiser of record is Northlight.,Bank account details expire in July.
+11,EN,哪个客户可以使用这条视频？,keyword,—,0,The publisher must settle the invoice.,The client sends the script.
+11,EN,哪个客户可以使用这条视频？,bge,—,0,The client sends the script.,Usage starts at launch and ends after ten days.
+11,EN,哪个客户可以使用这条视频？,hybrid,—,0,The client sends the script.,Usage starts at launch and ends after ten days.
+11,EN,广告可以在哪些国家或地区投放？,keyword,The UK is the sole approved market.,1,The UK is the sole approved market.,Usage starts at launch and ends after ten days.
+11,EN,广告可以在哪些国家或地区投放？,bge,The UK is the sole approved market.,1,The UK is the sole approved market.,The client sends the script.
+11,EN,广告可以在哪些国家或地区投放？,hybrid,The UK is the sole approved market.,1,The UK is the sole approved market.,The creator lives in Japan.
+11,EN,推广许可何时生效、到哪一天结束？,keyword,Usage starts at launch and ends after ten days.,0,,
+11,EN,推广许可何时生效、到哪一天结束？,bge,Usage starts at launch and ends after ten days.,1,Usage starts at launch and ends after ten days.,The UK is the sole approved market.
+11,EN,推广许可何时生效、到哪一天结束？,hybrid,Usage starts at launch and ends after ten days.,1,Usage starts at launch and ends after ten days.,The UK is the sole approved market.
+11,EN,是否允许重新剪辑或改编视频？,keyword,Re-cutting requires separate consent.,1,Re-cutting requires separate consent.,
+11,EN,是否允许重新剪辑或改编视频？,bge,Re-cutting requires separate consent.,1,Re-cutting requires separate consent.,The client sends the script.
+11,EN,是否允许重新剪辑或改编视频？,hybrid,Re-cutting requires separate consent.,1,Re-cutting requires separate consent.,The client sends the script.
+11,EN,哪个广告账户可以加热原帖？,keyword,Only UK99 is linked for boosting.,1,Only UK99 is linked for boosting.,
+11,EN,哪个广告账户可以加热原帖？,bge,Only UK99 is linked for boosting.,2,The client sends the script.,Only UK99 is linked for boosting.
+11,EN,哪个广告账户可以加热原帖？,hybrid,Only UK99 is linked for boosting.,1,Only UK99 is linked for boosting.,The client sends the script.
+12,EN,哪个客户可以使用这条视频？,keyword,Orchid is the only brand allowed to run this video.,0,,
+12,EN,哪个客户可以使用这条视频？,bge,Orchid is the only brand allowed to run this video.,1,Orchid is the only brand allowed to run this video.,Please link a bank account to receive funds.
+12,EN,哪个客户可以使用这条视频？,hybrid,Orchid is the only brand allowed to run this video.,1,Orchid is the only brand allowed to run this video.,Please link a bank account to receive funds.
+12,EN,广告可以在哪些国家或地区投放？,keyword,Reach is restricted to German audiences.,0,,
+12,EN,广告可以在哪些国家或地区投放？,bge,Reach is restricted to German audiences.,1,Reach is restricted to German audiences.,Orchid is the only brand allowed to run this video.
+12,EN,广告可以在哪些国家或地区投放？,hybrid,Reach is restricted to German audiences.,1,Reach is restricted to German audiences.,Orchid is the only brand allowed to run this video.
+12,EN,推广许可何时生效、到哪一天结束？,keyword,—,0,The payment term is fourteen days.,
+12,EN,推广许可何时生效、到哪一天结束？,bge,—,0,The payment term is fourteen days.,Orchid is the only brand allowed to run this video.
+12,EN,推广许可何时生效、到哪一天结束？,hybrid,—,0,The payment term is fourteen days.,Orchid is the only brand allowed to run this video.
+12,EN,是否允许重新剪辑或改编视频？,keyword,Use the original file without any modifications.,0,The rough cut is due in September.,
+12,EN,是否允许重新剪辑或改编视频？,bge,Use the original file without any modifications.,1,Use the original file without any modifications.,The rough cut is due in September.
+12,EN,是否允许重新剪辑或改编视频？,hybrid,Use the original file without any modifications.,1,Use the original file without any modifications.,The rough cut is due in September.
+12,EN,哪个广告账户可以加热原帖？,keyword,—,0,Please link a bank account to receive funds.,
+12,EN,哪个广告账户可以加热原帖？,bge,—,0,Please link a bank account to receive funds.,Orchid is the only brand allowed to run this video.
+12,EN,哪个广告账户可以加热原帖？,hybrid,—,0,Please link a bank account to receive funds.,Orchid is the only brand allowed to run this video.

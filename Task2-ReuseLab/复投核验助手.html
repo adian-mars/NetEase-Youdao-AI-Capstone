@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>达人素材复投核验 · 任务二交互原型</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f3f5f8;color:#192743;font:14px/1.65 "Segoe UI","Microsoft YaHei",sans-serif}main,nav{max-width:1160px;margin:auto;padding:0 26px}
+header{background:#142442;color:white}nav,.row,.top,.buttons{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}nav{min-height:66px;padding-top:12px;padding-bottom:12px}nav b{letter-spacing:1px;font-size:16px}nav b:before{content:"";display:inline-block;background:#60dfc0;width:11px;height:11px;margin-right:10px;transform:rotate(45deg)}nav span{color:#b3c6de;font-size:13px}nav select,nav button{background:#263958;color:white;border-color:#4d607c;padding:6px 12px}
+.top{margin:28px 0 20px}.top p{margin:4px 0 0;color:#64738a}h1,h2,h3,p{margin:0}h1{font-size:27px;letter-spacing:1px;line-height:1.4}h2{font-size:17px}h3{font-size:15px}small,.muted,footer{color:#67768b;font-size:13px}section{border:1px solid #dfe5ed;background:white;border-radius:14px;padding:21px 23px;box-shadow:0 3px 5px #12233f03;margin-bottom:16px}
+.grid{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:18px}.fields{display:grid;grid-template-columns:1fr 1.25fr 1.2fr 1.2fr;gap:14px;margin-top:16px}
+label{display:block;color:#506078;font-size:13px}select,input,button,textarea{font:inherit;color:inherit;outline-offset:3px;background:white;border:1px solid #cfd8e3;border-radius:7px;padding:9px 12px;min-width:0}button,select,summary{cursor:pointer}button{font-weight:600}button:hover:enabled{border-color:#317578;color:#13706c;background:#ecf9f8}button:disabled,select:disabled,input:disabled{opacity:.6;cursor:default}label select,input,textarea{margin-top:6px;display:block;width:100%;font-size:14px;color:#192743}textarea{resize:vertical}
+.primary{background:#076f68;color:white;border-color:#076f68}.primary:hover:enabled{background:#055451;color:white}.danger{color:#a83a33}.pill{border-radius:7px;display:inline-block;font-size:12px;font-weight:600;padding:4px 9px;white-space:nowrap;background:#e8effc;color:#365899}.ok{background:#e1f6f0;color:#0a6955}.bad{background:#feece8;color:#a23a2f}.ask{background:#fff3d8;color:#925504}
+.banner{border-radius:9px;padding:16px;margin:17px 0 10px}.banner p{margin-top:4px}.banner h3{font-size:16px}
+details{border-bottom:1px solid #e5ebf1}details:last-child{border:0}summary{list-style:none;display:grid;grid-template-columns:1fr 1.45fr 1.5fr auto 10px;align-items:center;gap:12px;padding:16px 2px;font-size:13px}summary::-webkit-details-marker{display:none}summary:after{content:"›";font-size:20px;line-height:1;color:#657798}details[open] summary:after{transform:rotate(90deg)}summary:hover{background:#f8fafb}
+.evidence{background:#f4f7fb;border-left:3px solid #618dbd;padding:12px 16px;margin:0 0 12px;border-radius:3px;font-size:13px}.evidence p{margin:5px 0}.buttons{justify-content:flex-start;margin-top:14px;gap:8px}.buttons button{width:100%}aside p{margin-top:10px;color:#58667c}ol{list-style:none;padding:0;margin:10px 0 0;max-height:300px;overflow:auto}li{padding:10px 0;border-bottom:1px solid #edf1f6;font-size:13px}li:last-child{border:none}li b{color:#0e706d;font-size:12px}footer{padding:4px 0 28px}#help{margin-top:12px;font-size:13px}#ticket{word-break:break-word}#ticket section{background:#e6f6ef;border-color:#a8dac8}#ticket section.void{background:#fff0eb;border-color:#edb8af}#ticket p{margin-top:9px;color:inherit}#ticket small{color:inherit}
+@media(max-width:1000px){.grid{grid-template-columns:1fr}.fields{grid-template-columns:repeat(2,minmax(0,1fr))}aside{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}.grid{gap:0}#ticket:empty{display:none}}
+@media(max-width:620px){nav,main{padding-left:14px;padding-right:14px}nav span{display:none}h1{font-size:23px}section{padding:16px}aside{display:block}summary{grid-template-columns:1fr auto auto}summary span:nth-child(2),summary span:nth-child(3){grid-row:2;font-size:12px}summary span:nth-child(3){grid-column:2/4}summary span:nth-child(2):before{content:"计划 · "}summary span:nth-child(3):before{content:"依据 · "}summary .pill{grid-row:1;grid-column:2}summary:after{grid-row:1;grid-column:3}nav .row{gap:8px}input{padding:8px 4px}.fields{gap:10px}.top{margin-top:16px}}
+#panel button{font-size:13px;margin:4px 0;text-align:left;width:100%}#panel input[type=checkbox]{width:auto;display:inline}#panel .chosen{background:#e0f4ed;border-color:#007763}#reviewMsg,#notice{font-weight:600;color:#924520}#reviewMsg{margin-top:6px}#panel{border-top:4px solid #077269}#panel .primary{text-align:center}</style></head>
+<body><header><nav><div class="row"><b>AI 达人素材复投核验助手</b><span>任务二　/　v3.0</span></div><div class="row"><span>演示身份</span><select id="role" aria-label="演示身份"><option>投手</option><option>达人运营</option><option>品牌审批人</option></select><button id="reset">重置演示</button></div></nav></header>
+<main><div class="top"><div><h1>冬季版本推广 · A17</h1><p>游戏发行组　/　YouTube　/　广告账户 JP-01　/　模拟数据</p></div><span class="pill" id="version"></span></div>
+<section><div class="row"><h2 id="clock"></h2><div class="row"><button id="day">推进 24 小时</button><button id="week">跳至下一提醒</button></div></div><div id="notice" role="status"></div><small>时间为日本时间。模拟时钟可触发临期提醒和凭据失效。点击右上角“重置演示”可回到起点。</small></section><div class="grid"><div><section><div class="row"><h2>本次投放计划</h2><small>日本时间 · 起止日均计入</small></div>
+<div class="fields"><label>投放市场<select id="market"><option>日本</option><option>美国</option></select></label><label>素材与用途<select id="mode"><option>二剪广告</option><option>原帖加热</option></select></label><label>开始日期<input id="start" type="date" value="2027-01-01"></label><label>结束日期<input id="end" type="date" value="2027-01-21"></label></div><div id="help" class="muted"></div></section>
+<section><div class="row"><h2>逐项核验</h2><small>展开任一项查看原文和处理建议</small></div><div id="result" aria-live="polite"></div><div id="checks"></div></section></div>
+<aside><section id="panel"><h2>AI 证据复核 · 授权期限</h2><p>问题：推广许可何时生效、到哪一天结束？</p><label><input type="checkbox" id="boost" checked> 排除付款与交稿日期后推荐</label><div id="rank"></div><details id="full"><summary style="display:block;color:#076f68;font-weight:bold">查看完整模拟订单与附件 ▾</summary><div id="all"></div></details><p id="target"></p><label>候选截止日（可纠正）<input id="editDate" type="date"></label><div id="reviewMsg" role="status"></div><div class="buttons"><button id="confirmDate" class="primary">确认所选条款</button><button id="absent">没有依据，转补证</button><button id="conflicting">条款冲突，转人工</button></div><small>展示本地 BGE-M3 实算排名。分数仅表示相关性。点击条款预填演示日期，确认前不写入。</small></section><section><div class="row"><h2>处理与签核</h2><span id="status" class="pill"></span></div><p id="prompt"></p><div id="actions" class="buttons"></div></section><div id="ticket"></div><section><div class="row"><h2>操作记录</h2><small>最近优先</small></div><ol id="log"></ol></section></aside></div>
+<footer>离线演示 · 切换到达人运营可查看 AI 排名、纠正条款与刷新平台状态。授权文件均为模拟数据，未接入广告平台或在线模型。</footer></main>
+<script>
+const $=id=>document.getElementById(id), fields=['market','mode','start','end'], role=()=>$('role').value;
+let rev=1, ext=false, active=true, state='待处理', ticket=null, reason='', historyRows=[];
+function log(msg,who=role()){historyRows.unshift([who,rev,msg])}
+function plan(){return fields.map(k=>$(k).value)}
+function badge(label,cls){return '<span class="pill '+cls+'">'+label+'</span>'}
+function change(msg){if(ticket&&ticket.live){ticket.live=false;log('旧交接单失效 · '+msg,'系统')}rev++;state='待处理';reason='';log(msg);render()}
+function button(txt,fn,cls=''){let el=document.createElement('button');el.textContent=txt;el.className=cls;el.onclick=fn;$('actions').append(el)}
+const clauses=[{"text": "本次使用地区仅限日本。", "score": 0.432516}, {"text": "自2027年1月1日起至2027年1月14日止（日本时间）。", "score": 0.539284}, {"text": "二次剪辑及重新上传须另行确认。", "score": 0.477908}, {"text": "付款期限为2027年1月31日。", "score": 0.563636}, {"text": "样片交付截止日期为2026年12月25日。", "score": 0.539754}, {"text": "项目素材为 A17，广告账户 JP-01。", "score": 0.433945}, {"text": "A17 原帖加热结束日期延至 2027 年 1 月 21 日，其他条件不变。", "score": 0.514461}];
+const dayMs=86400000, iso=n=>new Date(n).toISOString().slice(0,10);
+let now,obs,sel,proof,events;
+const cutoff=()=>ext?'2027-01-21':'2027-01-14';
+function displayAI(){
+ const ops=role()==='达人运营';$('panel').hidden=!ops;
+ if(!ops)return;
+ let pool=clauses.map((c,i)=>i).slice(0,ext?7:6);
+ let top=pool.filter(i=>!$('boost').checked||![3,4].includes(i)).sort((a,b)=>clauses[b].score-clauses[a].score).slice(0,2);
+ for(let [id,list] of [['rank',top],['all',pool]]){
+ $(id).replaceChildren();
+ list.forEach(i=>{let b=document.createElement('button');b.textContent=(i===6?'EX-17 §1':'IO-17 §'+(i+1))+' · '+clauses[i].score.toFixed(4)+'　'+clauses[i].text;b.className=sel===i?'chosen':'';b.onclick=()=>{sel=i;$('editDate').value=({1:'2027-01-14',3:'2027-01-31',4:'2026-12-25',6:'2027-01-21'})[i]||'';$('reviewMsg').textContent='';displayAI()};$(id).append(b)})
+ }
+ $('target').textContent=sel<0?'请先选择证据，或标记缺失。':'草稿来源 · '+(sel===6?'EX-17 §1':'IO-17 §'+(sel+1));
+}
+function clearPick(){sel=-1;$('editDate').value='';$('reviewMsg').textContent=''}
+$('boost').onchange=()=>{clearPick();displayAI()};
+$('confirmDate').onclick=()=>{
+ if(role()!=='达人运营')return;
+ if(sel!==(ext?6:1)||$('editDate').value!==cutoff()){$('reviewMsg').textContent='请检查依据及日期。付款、交付日期或被延期替代的旧条款不可用于确认。';return}
+ proof='';clearPick();change('运营已核对 '+(ext?'EX-17 §1':'IO-17 §2')+' · '+cutoff())
+};
+for(let [k,label] of [['absent','无依据'],['conflicting','条款冲突']])$(k).onclick=()=>{if(role()!=='达人运营')return;proof=label;clearPick();change(label+' · 原确认失效，待复核')};
+function advance(ms){
+ let before=now;now=ms;
+ for(let n of [7,1]){
+  const t=Date.parse(cutoff())-n*dayMs, key=cutoff()+'-'+n;
+  if(before<t&&now>=t&&!events.has(key)&&!proof){events.add(key);log('授权 '+cutoff()+' 到期 · 提前 '+n+' 天提醒投手和负责人','系统')}
+ }
+ if((before-obs<dayMs&&now-obs>=dayMs)||(iso(before)<=cutoff()&&iso(now)>cutoff())||(iso(before)<=$('end').value&&iso(now)>$('end').value))change('模拟时钟推进，凭据或计划需重查');else render()
+}
+$('day').onclick=()=>advance(now+dayMs);
+$('week').onclick=()=>{let t=[7,1,0].map(n=>Date.parse(cutoff())-n*dayMs).find(t=>t>now);advance(t||now+dayMs)};
+function render(){
+ displayAI();
+ let left=(Date.parse(cutoff())-now)/dayMs,stale=now-obs>=dayMs;
+ $('clock').textContent=iso(now)+' 09:00 · 日本时间';
+ $('notice').textContent=(proof?proof+'，暂停授权提醒':left<0?'授权已过期':left===0?'今天是授权最后一天':'距授权截止日 '+left+' 天')+'　/　'+(!active?'关联已撤销':stale?'平台凭据已满 24 小时，须重新核验':'平台凭据有效至 '+iso(obs+dayMs)+' 09:00');
+ $('week').disabled=left<=0||!!proof;
+
+ const [market,mode,start,end]=plan(),orig=mode==='原帖加热',jp=market==='日本',last=ext?'2027-01-21':'2027-01-14',valid=!!(start&&end&&start<=end),inTime=valid&&start>='2027-01-01'&&end<=last;
+ const days=valid?Math.max(0,(Date.parse(end)-Date.parse(last))/86400000):0;
+ const rows=[
+ ['主体与素材',orig?'A17 原片':'A17-C15 二剪','A17 原片',orig?'匹配':'待补证','客户确认单 C-17 §1','发行组可将 A17 原片用于本项目指定账户的原帖加热。','衍生版本须独立确认客户使用依据。'],
+ ['投放市场',market,'日本',jp?'匹配':'冲突','项目订单 IO-17 §1','本次使用地区仅限日本。','若仍需美国投放，请另行补充对应市场文件。'],
+ ['使用方式',mode,'仅原帖加热',orig?'匹配':'待补证','项目订单 IO-17 §3','二次剪辑及重新上传须另行确认。','二剪转专项审核，当前流程只签核原片。'],
+ ['授权期限',valid?start.slice(2).replaceAll('-','/')+' – '+end.slice(2).replaceAll('-','/'):'日期无效','2027/01/01 – '+last.slice(5).replace('-','/'),inTime?'匹配':valid?'冲突':'未检查',ext?'延期确认单 EX-17 §1':'项目订单 IO-17 §2',ext?'A17 原帖加热结束日期延至 2027 年 1 月 21 日，其他条件不变。':'自2027年1月1日起至2027年1月14日止（日本时间）。',!valid?'请填写完整且顺序正确的日期。':days?'结束日超出 '+days+' 天，请缩短排期或补延期凭据。':'请核对起始日与结束日是否均在授权期内。'],
+ ['平台状态','JP-01',active?'原帖关联有效':'原帖关联撤销',!orig?'需人工':active?'匹配':'冲突','平台记录 YT-17 · 12/17 09:00',active?'A17 原帖已关联 JP-01，可用于本次原帖加热核验。':'运营已登记 A17 原帖的账户关联被撤销。',!orig?'原帖状态不适用于二剪版。':'请运营在平台重新核实关联并提供最新证明。']
+ ];
+ rows[4][4]='平台记录 YT-17 · '+iso(obs)+' 09:00';
+ if(stale&&active){rows[4][2]='记录满 24 小时';rows[4][3]='待补证'}
+ if(proof){rows[3][2]=proof;rows[3][3]='待补证';rows[3][6]='请运营重新确认文件。'}
+ if(left<0||end<iso(now)){rows[3][3]='冲突';rows[3][6]='授权或计划已过期。'}
+ const misses=rows.filter(r=>r[3]!=='匹配'),ok=!misses.length,bad=misses.some(r=>r[3]==='冲突'),locked=state==='待签核',buyer=role()==='投手',ops=role()==='达人运营';
+ if(state==='待处理'&&ok)state='可送审';
+ $('version').textContent='计划 RP-017　/　V'+String(rev).padStart(2,'0');
+ $('status').textContent=state;$('status').className='pill '+(state==='已确认'?'ok':ok?'':'ask');
+ fields.forEach(k=>$(k).disabled=!buyer||locked);
+ $('help').textContent=locked?'计划已锁定。请切换到品牌审批人核对。':!buyer?'当前身份仅可查看计划，切换到投手可编辑。':state==='已确认'?'修改后将创建新版本，当前交接单立即失效。':'更改选项即可重新核验。原帖加热与二剪广告分开判断。';
+ $('result').innerHTML='<div class="banner '+(ok?'ok':bad?'bad':'ask')+'"><h3>'+(ok?'5 项均匹配':misses.length+' 项待处理 · '+misses.map(r=>r[0]).join('、'))+'</h3><p>'+(ok?'本次核验只覆盖指定原片、账户、市场与排期。':!valid?'请先检查起止日期。':(days?'排期超出 '+days+' 天。':'')+(!orig?'二剪须另行确认。':'')+(!jp?'美国不在当前范围内。':'')+(!active?'平台权限已撤销。':'' )+(start<'2027-01-01'?'开始日期早于授权。':stale?'请运营重新确认平台状态。':proof?'请确认有效授权依据。':end<iso(now)?'排期已结束。':''))+'</p></div>';
+ $('checks').innerHTML=rows.map(r=>'<details><summary><b>'+r[0]+'</b><span>'+r[1]+'</span><span class="muted">'+r[2]+'</span>'+badge(r[3],r[3]==='匹配'?'ok':r[3]==='冲突'?'bad':'ask')+'</summary><div class="evidence"><b>'+r[4]+'</b><p>'+r[5]+'</p><small>'+(r[3]==='匹配'?'本项与当前计划一致。':r[6])+'</small></div></details>').join('');
+ $('actions').replaceChildren();let prompt='';
+ if(buyer){
+ if(locked)prompt='已提交。切换到品牌审批人完成签核。';
+ else if(state==='已确认')prompt='交接单已生成。开投前请再次确认平台状态。可切换到达人运营模拟撤权。';
+ else if(state==='已退回')prompt='退回原因：'+reason+'。请修订计划或补证后重提。';
+ else if(ok){prompt='请核对账号和日期后提交。';button('提交签核',()=>{state='待签核';log('提交签核');render()},'primary')}
+ else{prompt=state==='待补证'?'请求已登记。切换到达人运营，可补充延期凭据。':'可修改投放计划，或请运营补充缺失材料。';
+ if(jp&&valid&&start>='2027-01-01'&&start<=last&&active&&(!orig||end>last))button(end>last?'改用原片并缩期':'改用原片',()=>{$('mode').value='原帖加热';$('end').value=end>last?last:end;change('调整为原片，结束日 '+$('end').value)},'primary');
+ if(state!=='待补证'&&valid)button('请求补证',()=>{state='待补证';log('请求补证 · '+misses.map(r=>r[0]).join('、'));render()})}
+ }else if(ops){
+ prompt='延期只修改截止日期。平台状态变更会作废旧签核。处理后请切换到投手。';
+ if(active&&stale)button('重新确认平台状态',()=>{obs=now;change('平台记录已刷新，请重新送审')},'primary');
+ if(!ext)button('补充延期凭据至 1 月 21 日',()=>{ext=true;clearPick();change('确认 EX-17，仅延期至 1 月 21 日')},'primary');
+ button(active?'模拟撤销平台权限':'登记原帖重新关联',()=>{active=!active;obs=now;change(active?'运营登记重新关联':'运营登记撤权')},active?'danger':'');
+ }else if(locked&&ok){
+ prompt='请逐项查看依据。确认后仅生成内部交接单。';
+ button('确认并生成交接单',()=>{state='已确认';ticket={live:true,rev,market,start,end};log('签核通过，生成交接单');render()},'primary');
+ let input=document.createElement('textarea');input.placeholder='退回时必填理由';input.maxLength=160;input.rows=2;input.setAttribute('aria-label','退回理由');$('actions').append(input);
+ button('退回修改',()=>{reason=input.value.trim();if(!reason){input.setCustomValidity('请填写退回理由');input.reportValidity();input.oninput=()=>input.setCustomValidity('');return}state='已退回';log('退回 · '+reason);render()});
+ }else prompt=state==='已确认'?'已完成签核。切换到达人运营可演示撤权。':'暂无待签核计划，请投手核对并提交。';
+ $('prompt').textContent=prompt;
+ $('ticket').innerHTML=ticket?'<section class="'+(ticket.live?'':'void')+'"><h2>交接单 V'+ticket.rev+' · '+(ticket.live?'已确认':'已失效')+'</h2><p>'+ticket.market+' · A17 原帖加热<br>JP-01<br>'+ticket.start+' 至 '+ticket.end+'</p><p><small>'+(ticket.live?'请于 '+iso(obs+dayMs)+' 09:00 前刷新，授权或计划先结束则提前失效。开投前须重查。':'条件已变化，旧记录仅供追溯。')+'</small></p></section>':'';
+ $('log').replaceChildren();historyRows.forEach(([actor,v,msg])=>{let el=document.createElement('li'),b=document.createElement('b');b.textContent='V'+v+' · '+actor;el.append(b,document.createElement('br'),document.createTextNode(msg));$('log').append(el)})
+}
+fields.forEach(k=>$(k).onchange=()=>change('修改计划 · '+plan().join(' / ')));$('role').onchange=render;
+function reset(){now=obs=Date.parse("2026-12-17");events=new Set();proof="";clearPick();$("boost").checked=true;rev=1;active=true;ext=false;state='待处理';ticket=null;reason='';historyRows=[];$('role').selectedIndex=0;$('mode').selectedIndex=0;$('market').selectedIndex=0;$('start').value='2027-01-01';$('end').value='2027-01-21';log('载入虚构订单 IO-17','系统');render()}
+$('reset').onclick=reset;reset()
+</script></body></html>

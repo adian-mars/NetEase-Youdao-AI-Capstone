@@ -1,0 +1,25 @@
+﻿场景,相对默认值变更,预期原因,实际原因,一致
+原片全期,{},SUBMIT,SUBMIT,True
+首日单日,"{""end"": ""2027-01-01""}",SUBMIT,SUBMIT,True
+尾日单日,"{""start"": ""2027-01-14""}",SUBMIT,SUBMIT,True
+延期后全期,"{""end"": ""2027-01-21"", ""valid_to"": ""2027-01-21""}",SUBMIT,SUBMIT,True
+观察23小时59分,"{""observed"": ""2026-12-16T10:01:00+09:00""}",SUBMIT,SUBMIT,True
+授权包含多个市场,"{""markets"": [""US"", ""JP""]}",SUBMIT,SUBMIT,True
+晚一天,"{""end"": ""2027-01-15""}",DATE,DATE,True
+早一天,"{""start"": ""2026-12-31""}",DATE,DATE,True
+倒置,"{""start"": ""2027-01-15""}",INVALID,INVALID,True
+非法日期,"{""end"": ""2027-02-30""}",INVALID,INVALID,True
+错账户,"{""account"": ""JP-02""}",ACCOUNT,ACCOUNT,True
+错主体,"{""client"": ""代理组""}",CLIENT,CLIENT,True
+错素材,"{""asset"": ""A18""}",ASSET,ASSET,True
+延期但错市场,"{""market"": ""US"", ""valid_to"": ""2027-01-21""}",MARKET,MARKET,True
+二剪专项,"{""mode"": ""edit""}",MANUAL,MANUAL,True
+未确认,"{""confirmed"": false}",EVIDENCE,EVIDENCE,True
+原文不匹配,"{""quote_verified"": false}",EVIDENCE,EVIDENCE,True
+缺客户依据,"{""doc_client"": null}",MISSING,MISSING,True
+冲突未裁定,"{""conflict"": true}",CONFLICT,CONFLICT,True
+已撤权,"{""active"": false}",REVOKED,REVOKED,True
+观察满24小时,"{""observed"": ""2026-12-16T10:00:00+09:00""}",STALE,STALE,True
+未来时间,"{""observed"": ""2026-12-17T11:00:00+09:00""}",STALE,STALE,True
+二剪且超期,"{""asset"": ""A17-C15"", ""mode"": ""edit"", ""end"": ""2027-01-21""}",ASSET MANUAL DATE,ASSET MANUAL DATE,True
+市场和账户均不匹配,"{""market"": ""US"", ""account"": ""US-01""}",ACCOUNT MARKET,ACCOUNT MARKET,True

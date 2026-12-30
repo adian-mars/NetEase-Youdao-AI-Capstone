@@ -1,0 +1,36 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GamePulse · 选题审核体验</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f4f8;font:15px/1.65 system-ui;color:#17253f}
+header{background:#12223d;color:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap}
+b{font-size:22px}small{color:#7fe1cd}main{width:min(1160px,92%);margin:30px auto}
+h1,h2,h3,p{margin:0 0 12px}h1{font-size:28px}h2{font-size:21px}h3{margin-top:20px;font-size:16px}
+.grid{display:grid;grid-template-columns:1fr 2fr;gap:20px;margin-top:20px}
+section,article{background:white;border:1px solid #dce4ed;padding:22px;border-radius:14px;margin-bottom:14px}
+button,select,input{font:inherit;padding:8px 15px;border:1px solid #ced8e7;border-radius:8px;background:white;color:#152847;cursor:pointer}
+button:hover,button.on{background:#155c55;color:white}input{width:100%;cursor:text;margin-bottom:12px}
+aside button{width:100%;padding:17px;text-align:left;margin-bottom:10px}strong{font-size:25px}
+.bar{background:#ebf0f5;border-radius:4px;margin:6px 0 12px}.bar div{background:#238478;height:10px;border-radius:4px}
+li{margin:8px 0}em{color:#9a520b;font-style:normal}#status{margin-top:10px;color:#17685a}footer{color:#63768d}
+@media(max-width:700px){.grid{grid-template-columns:1fr}}
+</style>
+<header><b>GamePulse &nbsp; / &nbsp; 海外运营</b><small>合成数据 · 离线规则 · 无真实玩家信息</small></header>
+<main><h1>哪些话题值得跟进？</h1><select id="game"><option value="2767030">漫威争锋</option><option value="1203220">永劫无间</option></select>
+<div class="grid"><aside id="list"></aside><div id="panel"></div></div>
+<footer>产品原型 · 两款游戏用相同测试场景验证隔离。审批仅在本页临时生效，刷新后重置。正式后端审核通过 CLI 独立验证。</footer></main>
+<script>
+const data=/*DATA*/[], $=id=>document.getElementById(id);
+let selected=0;
+function render(i=0){
+const rows=data.filter(x=>x.snapshot.game===$('game').value);
+const {snapshot:g,proposal:d}=rows[i];
+$('list').innerHTML='<h3>过去 24 小时 · 热度排行</h3>'+rows.map(({snapshot:x},j)=>'<button class="'+(i===j?'on':'')+'" onclick="render('+j+')"><strong>'+x.score+'</strong>　'+x.topic+'<br>'+x.phase+' · '+x.d+' 条讨论</button>').join('')+'<article>模拟数据源<br>Steam　17 条 / 游戏<br>Bluesky　17 条 / 游戏<br>样本仅用于流程测试</article>';
+$('panel').innerHTML='<section><h2>'+g.topic+'　·　'+g.phase+'</h2>上个 6 小时　'+g.p+' 条<div class="bar"><div style="width:'+100*g.p/g.d+'%"></div></div>最近 6 小时　'+g.n+' 条<div class="bar"><div style="width:'+100*g.n/g.d+'%"></div></div>环比 '+(g.p?'+'+Math.round(100*(g.n/g.p-1))+'%':'无基线')+'　｜　模拟参考值 Q95 = 100<h3>原始片段 · 模拟</h3><ul>'+Object.values(g.items).slice(0,4).map(x=>'<li>'+x.src+'　'+x.text+'</li>').join('')+'</ul></section><section><h2>人工选题审核</h2><input id="title" aria-label="选题标题"><p>'+d.angle+'</p><p><em>'+d.risk+'</em></p><button id="approve" class="on">确认选题</button> <button id="hold">暂缓跟进</button><div id="status"></div></section>';
+$('title').value=rows[i].title||d.title;
+$('status').textContent=rows[i].state||'待审核';
+$('title').oninput=()=>{rows[i].title=$('title').value;rows[i].state=$('status').textContent='已修改，需重审'};
+$('approve').onclick=()=>{if($('title').value.trim())rows[i].state=$('status').textContent='已确认 · 体验副本'};
+$('hold').onclick=()=>{rows[i].state=$('status').textContent='暂缓 · 等待补充证据'};
+}
+$('game').onchange=()=>render();render();
+</script></html>

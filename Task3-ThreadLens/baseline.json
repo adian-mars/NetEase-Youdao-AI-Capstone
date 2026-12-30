@@ -1,0 +1,68 @@
+[
+  {
+    "file": "ThreadLens-1797826240834.json",
+    "post": "有人说 2025 年 4 月西班牙和葡萄牙的大停电是法国输电线起火造成的。这个说法可靠吗？",
+    "rows": [
+      {
+        "query": "西班牙 葡萄牙 2025年4月 大停电 原因 法国 输电线 起火 ENTSO-E 报告",
+        "at": "2026-12-21T04:09:59+00:00",
+        "found": 10,
+        "kept": 5,
+        "tokens": 1716,
+        "models": 2,
+        "verdict": "与证据不符",
+        "msg": "不可靠。ENTSO-E专家组最终报告认定，2025年4月28日伊比利亚半岛大停电是多种相互作用的因素共同导致，并非单一故障；报告未将法国输电线起火列为原因。",
+        "n": 1,
+        "parent": 0,
+        "q": "@grok 这是真的吗？",
+        "urls": [
+          "https://www.entsoe.eu/publications/blackout/28-april-2025-iberian-blackout/?trk=public_post_comment-text#1",
+          "https://www.163.com/dy/article/KOT8DK3N0514A8IL.html?spss=adap_pc#1",
+          "https://www.erse.pt/media/mxwkbflv/erseexplica_relat%c3%b3rio-final_20mar%c3%a7o-2026.pdf#1"
+        ]
+      },
+      {
+        "query": "ENTSO-E 2025年4月28日 伊比利亚半岛 停电 最终报告 原因 法国 输电线 起火",
+        "at": "2026-12-21T04:10:24+00:00",
+        "found": 10,
+        "kept": 5,
+        "tokens": 1861,
+        "models": 2,
+        "verdict": "与证据不符",
+        "msg": "不可靠。ENTSO-E专家组2026年3月发布的最终报告认定，2025年4月28日伊比利亚半岛大停电是多种相互作用的因素共同导致，并非单一故障，也未将法国输电线起火列为原因。",
+        "n": 2,
+        "parent": 1,
+        "q": "专家组最终调查报告认为停电的真正原因是什么？",
+        "urls": [
+          "https://www.rte-france.com/actualites/mise-jour-25-mars-2026-foire-questions-black-out-28-avril-2025-sur-peninsule-iberique#1",
+          "https://www.entsoe.eu/publications/blackout/28-april-2025-iberian-blackout/?trk=public_post_comment-text#1",
+          "https://www.escn.com.cn/news/show-2243955.html#1"
+        ]
+      }
+    ]
+  },
+  {
+    "file": "ThreadLens-1797826274154.json",
+    "post": "有人说2024年夏季奥运会是在洛杉矶举办的。",
+    "rows": [
+      {
+        "query": "2024年夏季奥运会 举办城市 洛杉矶 巴黎 IOC 官方",
+        "at": "2026-12-21T04:11:06+00:00",
+        "found": 10,
+        "kept": 5,
+        "tokens": 1915,
+        "models": 2,
+        "verdict": "与证据不符",
+        "msg": "国际奥委会2017年9月13日在利马第131次全会上确定：巴黎为2024年夏季奥运会举办地，洛杉矶为2028年夏季奥运会举办地。因此“2024年夏季奥运会在洛杉矶举办”的说法不实。",
+        "n": 1,
+        "parent": 0,
+        "q": "@grok 这是真的吗？",
+        "urls": [
+          "https://baijiahao.baidu.com/s?for=pc&id=1578475037284857251&wfr=spider#1",
+          "https://www.chinanews.com.cn/m/tp/hd/2017/0914/106962.shtml#1",
+          "https://tv.cctv.com/2017/09/14/VIDE4l71N0TwUCYDpzPvDHsu170914.shtml#1"
+        ]
+      }
+    ]
+  }
+]

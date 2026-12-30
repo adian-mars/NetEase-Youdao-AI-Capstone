@@ -1,0 +1,18 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta http-equiv="Content-Security-Policy" content="default-src 'none';style-src 'unsafe-inline';script-src 'unsafe-inline'"><title>GamePulse 盲评</title><style>
+body{font:16px/1.7 system-ui;background:#f2f6f8;color:#173848;margin:16px auto;padding:0 16px;max-width:660px}section{background:white;padding:16px;border-radius:14px;margin:16px 0}small,b{color:#087970}p{white-space:pre-wrap}button,select{font:inherit;padding:10px;border:1px solid #bbcbd1;border-radius:8px;background:white;color:#153849}button{background:#176b66;color:white}label{display:block;margin:14px 0}textarea{width:100%}</style>
+<b>GamePulse · 独立盲评</b><p>逐条查看证据和选题。同一话题下完全相同的文案已合并，每张卡片只需评一次。事实支持要求没有夸大范围、虚构原因或官方行动。可采纳指无需实质修改即可作为选题提交。</p>
+<main></main><button>导出完整答卷</button><p id="status"></p><textarea aria-label="答卷备份" rows="3"></textarea>
+<script>
+const d=__DATA__,answers={};let persisted=true;
+try{Object.assign(answers,JSON.parse(localStorage.getItem(d.batch)||'{}'))}catch{persisted=false}
+for(const [i,c] of d.cards.entries()){
+const s=document.createElement('section');document.querySelector('main').append(s);
+for(const [tag,t] of [['small',(i+1)+' / '+d.cards.length+' · '+c.game],['p',c.evidence.join('\n')],['b',c.title],['p',c.angle],['p','受众　'+c.audience],['p','局限　'+c.risk]]){
+const el=document.createElement(tag);el.textContent=t;s.append(el)}
+for(const [k,q] of [['supported','事实均有依据？'],['accepted','愿意直接采纳？']]){
+const l=document.createElement('label');l.textContent=q;const field=document.createElement('select');
+for(const [name,v] of [['请选择',''],['是','true'],['否','false']])field.add(new Option(name,v));
+field.value=String(answers[c.code]?.[k]??'');field.onchange=()=>{answers[c.code]??={};answers[c.code][k]=field.value===''?null:field.value==='true';try{localStorage.setItem(d.batch,JSON.stringify(answers))}catch{persisted=false;document.getElementById('status').textContent='无法暂存，请勿关闭页面'}};l.append(field);s.append(l)}
+}
+document.querySelector('button').onclick=()=>{for(const c of d.cards)for(const k of ['supported','accepted'])if(typeof answers[c.code]?.[k]!=='boolean')return alert('还有未评分项目');const text=JSON.stringify({batch:d.batch,answers});document.querySelector('textarea').value=text;const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));a.download='Scores-'+d.batch+'.json';a.click()}
+</script></html>

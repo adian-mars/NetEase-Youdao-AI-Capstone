@@ -1,0 +1,170 @@
+[
+  {
+    "file": "ThreadLens_results_20261222_162957.zip",
+    "round": 1,
+    "segments": 13,
+    "matching": true,
+    "review": "未通过",
+    "ms": 5021,
+    "tokens": 4668,
+    "fetches": [
+      {
+        "domain": "entsoe.eu",
+        "status": "正文已选段"
+      },
+      {
+        "domain": "rte-france.com",
+        "status": "正文已选段"
+      }
+    ],
+    "timings": {
+      "生成搜索词": 853,
+      "搜索": 701,
+      "读取1": 304,
+      "读取2": 363,
+      "生成回答": 1256,
+      "证据审查": 1532
+    },
+    "query": "西班牙 葡萄牙 2025年4月28日 大停电 原因 法国 输电线 起火 ENTSO-E 报告"
+  },
+  {
+    "file": "ThreadLens_results_20261222_162957.zip",
+    "round": 2,
+    "segments": 18,
+    "matching": true,
+    "review": "未通过",
+    "ms": 4416,
+    "tokens": 3964,
+    "fetches": [
+      {
+        "domain": "entsoe.eu",
+        "status": "正文已选段"
+      },
+      {
+        "domain": "portugal.gov.pt",
+        "status": "正文已选段"
+      }
+    ],
+    "timings": {
+      "生成搜索词": 677,
+      "搜索": 718,
+      "读取1": 297,
+      "读取2": 300,
+      "生成回答": 1456,
+      "证据审查": 960
+    },
+    "query": "西班牙 葡萄牙 2025年4月 大停电 专家组 最终调查报告 原因 ENTSO-E"
+  },
+  {
+    "file": "ThreadLens_results_20261222_162957.zip",
+    "round": 3,
+    "segments": 29,
+    "matching": true,
+    "review": "未通过",
+    "ms": 20373,
+    "tokens": 4110,
+    "fetches": [
+      {
+        "domain": "library.olympics.com",
+        "status": "正文已选段"
+      },
+      {
+        "domain": "chinanews.com.cn",
+        "status": "正文已选段"
+      }
+    ],
+    "timings": {
+      "生成搜索词": 652,
+      "搜索": 630,
+      "读取1": 5711,
+      "读取2": 11989,
+      "生成回答": 819,
+      "证据审查": 572
+    },
+    "query": "2024 夏季奥运会 举办城市 洛杉矶 巴黎 IOC 官方"
+  },
+  {
+    "file": "ThreadLens_results_20261222_231634.zip",
+    "round": 1,
+    "segments": 13,
+    "matching": true,
+    "review": "未通过",
+    "ms": 4469,
+    "tokens": 4675,
+    "fetches": [
+      {
+        "domain": "entsoe.eu",
+        "status": "正文已选段"
+      },
+      {
+        "domain": "rte-france.com",
+        "status": "正文已选段"
+      }
+    ],
+    "timings": {
+      "生成搜索词": 755,
+      "搜索": 673,
+      "读取1": 348,
+      "读取2": 407,
+      "生成回答": 1183,
+      "证据审查": 1094
+    },
+    "query": "西班牙 葡萄牙 2025年4月28日 大停电 原因 法国 输电线 起火 ENTSO-E 报告"
+  },
+  {
+    "file": "ThreadLens_results_20261222_231634.zip",
+    "round": 2,
+    "segments": 18,
+    "matching": true,
+    "review": "未通过",
+    "ms": 3725,
+    "tokens": 4138,
+    "fetches": [
+      {
+        "domain": "entsoe.eu",
+        "status": "正文已选段"
+      },
+      {
+        "domain": "portugal.gov.pt",
+        "status": "正文已选段"
+      }
+    ],
+    "timings": {
+      "生成搜索词": 614,
+      "搜索": 519,
+      "读取1": 203,
+      "读取2": 199,
+      "生成回答": 978,
+      "证据审查": 1205
+    },
+    "query": "西班牙 葡萄牙 2025年4月28日 大停电 专家组 最终调查报告 原因 ENTSO-E"
+  },
+  {
+    "file": "ThreadLens_results_20261222_231634.zip",
+    "round": 3,
+    "segments": 29,
+    "matching": true,
+    "review": "未通过",
+    "ms": 18871,
+    "tokens": 4226,
+    "fetches": [
+      {
+        "domain": "library.olympics.com",
+        "status": "HTTP 404，使用摘要"
+      },
+      {
+        "domain": "chinanews.com.cn",
+        "status": "正文已选段"
+      }
+    ],
+    "timings": {
+      "生成搜索词": 751,
+      "搜索": 524,
+      "读取1": 2336,
+      "读取2": 13926,
+      "生成回答": 822,
+      "证据审查": 510
+    },
+    "query": "2024 夏季奥运会 举办城市 洛杉矶 巴黎 IOC 官方"
+  }
+]

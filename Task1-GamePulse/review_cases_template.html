@@ -1,0 +1,86 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'unsafe-inline';style-src 'unsafe-inline';base-uri 'none'">
+<title>GamePulse · 选题编辑台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#eff4f6;color:#173750;font:16px/1.7 system-ui}
+header{background:#0b2c40;color:white;padding:24px max(4%,calc((100% - 1060px)/2))}main{max-width:1100px;margin:auto;padding:20px}
+h1,h2,p{margin:0 0 10px}small{color:#537187}header small{color:#81e1cf}article{background:white;border-radius:14px;padding:22px;min-width:0}
+section{display:grid;grid-template-columns:1fr 1.2fr;gap:16px;margin:14px 0}button{font:inherit;cursor:pointer;padding:8px 14px;border:1px solid #98b2bd;color:#18415a;background:white;border-radius:8px;margin:4px}
+button[aria-pressed=true],.primary{background:#066b61;color:white;border-color:#066b61}button:disabled{opacity:.5;cursor:default}
+textarea,input{display:block;font:inherit;width:100%;border:1px solid #b5cbd1;border-radius:8px;padding:8px;margin:6px 0 14px}
+aside{border-radius:8px;padding:12px;background:#fff1d8;color:#854208;margin-bottom:12px}blockquote{background:#edf7f6;margin:10px 0;padding:12px;border-left:4px solid #118673}summary{cursor:pointer}#state{color:#075b50;font-weight:650}#notice{color:#8e4118}
+@media(max-width:750px){section{grid-template-columns:1fr}main{padding:12px}article{padding:14px}}
+</style>
+<header><small>GAMEPULSE　 /　历史案例回放　 ·　 2026.12</small><h1>选题编辑台</h1>从候选话题到人工确认　/　真实 DeepSeek 输出，证据为匿名中文概述。仅在当前浏览器演练，不会发布。</header>
+<main><nav id="tabs"></nav><section><article>
+<small id="scope"></small><h2 id="game"></h2>
+<p id="method"></p><small id="date"></small><blockquote id="backloggd"></blockquote><small id="steamDate"></small><blockquote id="steam"></blockquote>
+<p id="note"></p><details><summary>查看模型原稿及用量</summary><p id="original"></p><p id="usage"></p></details>
+</article><article>
+<small id="state"></small><h2>审核与修改</h2><aside id="warning"></aside>
+<button id="revise">载入编辑建议</button><button id="reset">恢复原稿</button>
+<label>标题<input id="title"></label><label>选题角度<textarea id="angle" rows="4"></textarea></label>
+<small id="risk"></small><label>审核意见<textarea rows="2" id="reason"></textarea></label>
+<button class="primary" id="accept">确认采纳</button><button id="hold">暂缓</button><button id="reject">驳回</button>
+<p id="notice" role="status"></p>
+</article></section>
+<article><h2 id="total"></h2><small>编辑后需重新确认。仅导出当前已采纳版本，保留时间与理由。更换浏览器前请导出。</small><br>
+<button id="export">导出已采纳选题</button><small id="storage"></small><textarea hidden readonly id="backup" aria-label="导出内容"></textarea>
+<details><summary>查看本次演练的审核记录</summary><div id="log"></div></details></article></main>
+<script>
+const data=__CASES__, $=id=>document.getElementById(id), key='gp-cases-20261227-v1';
+let i=0,historyLog=[],work=data.map(x=>({title:x.title,angle:x.angle,reason:'',status:'待审核'}));
+try{
+ const saved=JSON.parse(localStorage.getItem(key));
+ if(saved&&saved.work?.length===data.length&&Array.isArray(saved.historyLog)){work=saved.work;historyLog=saved.historyLog;}
+}catch{$('storage').textContent='浏览器存储不可用，请及时导出。'}
+function accepted(){return work.flatMap((w,k)=>w.status==='采纳'?[{...w,caseId:data[k].id,game:data[k].game,topic:data[k].topic,period:data[k].period,risk:data[k].risk}]:[])}
+function persist(){
+ try{localStorage.setItem(key,JSON.stringify({work,historyLog}));$('storage').textContent='已保存至当前浏览器。'}
+ catch{$('storage').textContent='未保存，关闭前请导出。'}
+}
+function count(){
+ $('state').textContent='当前状态 · '+work[i].status;
+ $('total').textContent='已采纳 '+accepted().length+' / '+data.length;
+ $('export').disabled=!accepted().length;$('backup').hidden=true;
+ $('log').textContent=historyLog.map(x=>x.time+'　'+x.topic+' · '+x.status+'　'+x.reason).reverse().join(' ｜ ')||'暂无记录';
+}
+function paint(){
+ const d=data[i],w=work[i];$('notice').textContent='';
+ data.forEach((_,k)=>$('tabs').children[k].setAttribute('aria-pressed',String(i===k)));
+ for(const id of ['backloggd','steam','note'])$(id).textContent=d[id];
+ $('scope').textContent=d.period+' · '+d.topic;
+ $('game').textContent=d.game;
+ $('method').textContent='同游戏 BGE-M3 检索与话题词核对 · 余弦相似度 '+d.score+'。仅表示话题相近。';
+ $('date').textContent='Backloggd　'+d.date;$('steamDate').textContent='Steam　'+d.steamDate+' UTC';
+ $('original').textContent=d.title+'　'+d.angle;
+ $('usage').textContent='DeepSeek · '+d.calls+' 次调用 · '+d.tokens+' tokens';
+ $('risk').textContent='受众 · '+d.audience+'　风险 · '+d.risk;
+ $('warning').hidden=!d.warning;$('warning').textContent='原稿复核提醒 · '+d.warning;
+ for(const id of ['title','angle','reason'])$(id).value=w[id];
+ count();
+}
+function edit(){
+ const w=work[i];for(const id of ['title','angle','reason'])w[id]=$(id).value;
+ w.status='待审核';$('notice').textContent='';persist();count();
+}
+function decide(status){
+ const w=work[i],d=data[i];
+ if(!w.reason.trim()||status==='采纳'&&(!w.title.trim()||!w.angle.trim())){$('notice').textContent='请填写审核意见，采纳时须保留标题和角度。';return}
+ if(status==='采纳'&&d.warning&&(w.title.trim()===d.title||w.angle.trim()===d.angle||/两面|正反|褒贬|负面.{0,12}正面|正面.{0,12}负面/.test(w.title+w.angle))){
+ $('notice').textContent='请先修改标题和角度，区分优化评价与游戏特色。';return}
+ w.status=status;w.time=new Date().toISOString();historyLog.push({...w,topic:d.topic,caseId:d.id});persist();count();$('notice').textContent='已记录 · '+status;
+}
+data.forEach((d,k)=>{const b=document.createElement('button');b.textContent=(k+1)+'　'+d.topic;b.onclick=()=>{i=k;paint()};$('tabs').append(b)});
+for(const id of ['title','angle','reason'])$(id).oninput=edit;
+$('revise').onclick=()=>{$('title').value=data[i].suggestion;$('angle').value=data[i].revision;edit()};
+$('reset').onclick=()=>{$('title').value=data[i].title;$('angle').value=data[i].angle;edit()};
+$('accept').onclick=()=>decide('采纳');$('reject').onclick=()=>decide('驳回');$('hold').onclick=()=>decide('暂缓');
+$('export').onclick=()=>{
+ const text=JSON.stringify({mode:'历史演练',items:accepted()},null,2);
+ $('backup').hidden=false;$('backup').value=text;
+ const a=document.createElement('a');a.download='GamePulse_Approved.json';a.href=URL.createObjectURL(new Blob([text],{type:'application/json'}));a.click();setTimeout(()=>URL.revokeObjectURL(a.href),30000);
+ $('storage').textContent='已请求下载，请核对文件。如未下载，可复制下方文本。';
+};
+paint();
+</script></html>

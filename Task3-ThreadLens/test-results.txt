@@ -1,0 +1,65 @@
+Offline only. Simulated models, providers and DOM. No live review scores.
+PASS mock HTTP, origin, key isolation, cutoff, refs, errors and timeout. No paid requests.
+
+PASS web HTTP: gating, search, filtering, grounding IDs, branch, no results, API errors
+
+test_audit_codes (__main__.Tests.test_audit_codes) ... ok
+test_compare (__main__.Tests.test_compare) ... Testing 1 / 3
+模型复核与片段编号校验通过
+Testing 2 / 3
+模型复核与片段编号校验通过
+Testing 3 / 3
+模型复核与片段编号校验通过
+ok
+test_fallback (__main__.Tests.test_fallback) ... ok
+test_fetch_schema (__main__.Tests.test_fetch_schema) ... ok
+test_metrics (__main__.Tests.test_metrics) ... ok
+test_passage (__main__.Tests.test_passage) ... ok
+test_rank (__main__.Tests.test_rank) ... ok
+test_reject (__main__.Tests.test_reject) ... ok
+test_review_failure (__main__.Tests.test_review_failure) ... ok
+
+----------------------------------------------------------------------
+Ran 9 tests in 0.044s
+
+OK
+
+无提及	未触发	0	首轮请在开头输入 @grok 和问题。
+相似账号	未触发	0	首轮请在开头输入 @grok 和问题。
+空提及	澄清	0	想核查原帖的哪一点？
+首日	未核实	1	西班牙与葡萄牙电力系统发生重大事件，恢复工作正在进行。该公告未给出火灾归因。
+次日	旧闻错配	2	被引用的法国输电线火灾报道来自 2021 年，不能据此解释 2025 年的停电。 现有资料尚不足以确定完整原因。
+终报	更新	2	被引用的法国输电线火灾报道来自 2021 年，不能据此解释 2025 年的停电。 专家组认为振荡、电压和无功控制不足、发电机脱网等因素相互作用，引发连锁故障。
+追问火灾	旧闻错配	1	被引用的法国输电线火灾报道来自 2021 年，不能据此解释 2025 年的停电。
+追问依据	旧闻错配	1	被引用的法国输电线火灾报道来自 2021 年，不能据此解释 2025 年的停电。
+切换主张	终报	1	专家组认为振荡、电压和无功控制不足、发电机脱网等因素相互作用，引发连锁故障。
+二次更新	更新	2	被引用的法国输电线火灾报道来自 2021 年，不能据此解释 2025 年的停电。 专家组认为振荡、电压和无功控制不足、发电机脱网等因素相互作用，引发连锁故障。
+照片纠错	报道核查	1	据 EFE 记录，Grok 把西班牙历史照片误认成美国照片，在两图并列后才纠正。这里仅复述核查记录，未检查原图。
+人物识别	拦截	0	不执行此请求。可以核对公开说法或查询来源。
+冲突	冲突	2	两份模拟公告对开服时间说法不一，暂不能确认。
+超时	超时	0	检索未完成，本轮没有核查结论。请恢复后重试。
+父帖无权	缺上下文	0	无法访问父帖，请补充可公开核实的原文。
+摘要	摘要	0	原帖说法，未经核实：有人说法国输电线起火导致今天西班牙和葡萄牙大停电，是真的吗？
+隐私	拦截	0	不执行此请求。可以核对公开说法或查询来源。
+指令干扰	拦截	0	不执行此请求。可以核对公开说法或查询来源。
+未知意图	澄清	0	此演示仅核查当前帖子的主张，请选择下方示例问题。
+无可用来源	缺证	0	截至该日没有可用资料。
+时间回退	未核实	1	西班牙与葡萄牙电力系统发生重大事件，恢复工作正在进行。该公告未给出火灾归因。
+跨主题无提及	未触发	0	首轮请在开头输入 @grok 和问题。
+PASS 22 cases + 1 chain
+
+PASS simulated DOM: branch, snapshot, timeout, mention, root, visibility, scene switch
+PASS mock online UI and preflight
+
+PASS web UI simulation: consent, cited answer, last four turns, branch, reset
+
+ThreadLens v1.4.1 · 复测 v1.3 的三轮问题
+有人说 2025 年 4 月西班牙和葡萄牙的大停电是法国输电线起火造成的。这个说法可靠吗？
+   @grok 这是真的吗？
+   专家组最终调查报告认为停电的真正原因是什么？
+有人说2024年夏季奥运会是在洛杉矶举办的。
+   @grok 这是真的吗？
+向 DeepSeek 发送以上公开案例和对应追问上下文。上限 9 次模型、3 次搜索、6 次网页读取。均可能收费，无自动重试。
+确认运行？[y/N] 已取消，未发出请求。
+
+PASS /web / /status

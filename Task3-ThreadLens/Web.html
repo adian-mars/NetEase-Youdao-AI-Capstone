@@ -1,0 +1,95 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ThreadLens · 联网核查</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#f1f5f8;color:#16314a;font:15px/1.65 system-ui,"Microsoft YaHei",sans-serif}header{background:#10293f;color:white}main,nav{max-width:1140px;margin:auto;padding:18px 24px}nav,.row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}nav strong{font-size:21px;letter-spacing:.5px}nav a{margin-left:auto;color:#b8efe6}nav span{color:#b8efe6}h1{font-size:26px;margin:12px 0 4px}h2{font-size:17px;margin:0 0 12px}p{margin:6px 0 14px}small,.hint{color:#536a7e;font-size:13px}section,aside{background:white;border:1px solid #dbe4eb;border-radius:16px;padding:22px;min-width:0;overflow-wrap:anywhere}aside{align-self:start}.grid{display:grid;grid-template-columns:1.65fr 1fr;gap:18px;margin-top:20px}textarea,input,button{font:inherit;color:inherit;border:1px solid #bfd0dc;border-radius:9px;background:white;padding:9px 12px;max-width:100%}textarea{width:100%;resize:vertical}button,a{cursor:pointer}a,b{color:#026b64}button:hover{background:#edf9f6}button:disabled{cursor:default;opacity:.55}.primary{background:#006b62;color:white;border-color:#006b62}.primary:hover{background:#00564e}form input{flex:1;min-width:140px}label{display:block;margin:12px 0 5px}#target{margin:14px 0 6px;color:#086c62}#error{color:#963611}.reply{background:#eff8f6;border-left:3px solid #168274;padding:14px;margin:8px 0 14px}.reply button,#prompts button{font-size:13px;padding:5px 9px}#prompts{margin-top:10px}.evidence,.question{border-top:1px solid #dce6eb;padding-top:14px;margin-top:14px}.evidence a{display:block;font-weight:600}#post:read-only{background:#f4f7f9}#trace{color:#086c62}#busy{color:#086c62}#save{margin-left:auto}#history{max-height:52vh;overflow:auto}#history:empty{display:none}summary{cursor:pointer}details{margin:10px 0}button:focus-visible,a:focus-visible{outline:3px solid #3b9cc2}
+@media(max-width:760px){.grid{grid-template-columns:1fr}main,nav{padding:14px}section,aside{padding:15px}nav span{display:none}h1{font-size:22px}input,textarea{font-size:16px}}
+blockquote{margin:10px 0;padding:10px 14px;border-left:3px solid #00756c;background:#eef8f6;font-size:14px}#sources p{white-space:pre-wrap}</style>
+<header><nav><strong>ThreadLens</strong><span>联网核查 · 1.4.1</span><a href="/">切换到历史回放 →</a></nav></header>
+<main><h1>核查一条公开说法</h1><p class="hint">粘贴公开原帖或试用下方示例。只检索公开网页，不读取或发布 X 帖子。</p>
+<div class="grid"><section>
+<div class="row"><h2>原帖</h2><button id="new">新讨论</button><button id="save" disabled>导出记录</button></div>
+<textarea id="post" rows="3" maxlength="1200" aria-label="公开原帖" placeholder="粘贴 4–1200 字公开内容">有人说 2025 年 4 月西班牙和葡萄牙的大停电是法国输电线起火造成的。这个说法可靠吗？</textarea>
+<div id="history" aria-live="polite"></div>
+<div class="row"><b id="target">回复原帖</b><button id="root" hidden>回到原帖</button></div>
+<form class="row"><input id="q" maxlength="180" aria-label="提问" required value="@grok 这是真的吗？"><button id="send" class="primary" disabled>联网核查</button></form>
+<div class="row" id="prompts"></div>
+<label><input type="checkbox" id="paid" disabled> 启用 DeepSeek 联网核查，按量计费</label>
+<div id="status" class="hint">正在检查本地密钥…</div>
+<p class="hint">每轮最多 3 次模型调用、1 次搜索、2 次网页读取，均可能计费。原帖、问题和当前分支最近 4 轮问答将发给 DeepSeek。请勿提交隐私或密钥。</p>
+<div id="busy" role="status"></div><div id="error" role="alert"></div>
+</section><aside><h2>搜索与证据</h2><div id="trace">发送问题后，这里会显示搜索词、筛选数量和引用来源。</div><div id="sources"></div>
+<p class="hint">优先读取前两项网页，失败时使用摘要。模型复核和引文匹配不保证结论正确，请对照原文。日期按 UTC 显示。</p></aside></div></main>
+<script>
+const $=id=>document.getElementById(id);
+function add(el,tag,text,cls=''){const x=document.createElement(tag);x.textContent=text;x.className=cls;el.append(x);return x}
+let rows=[],parentId=0,busy=false;
+function enable(){$('send').disabled=busy||!$('paid').checked||$('paid').disabled}
+$('paid').onchange=enable;
+fetch('/status').then(r=>r.json()).then(x=>{
+ $('paid').disabled=!x.ready;$('status').textContent=x.ready?'已读取密钥，勾选并发送才会调用 API。':'请运行 python local_key.py setup 后重启。';enable()
+}).catch(()=>{$('status').textContent='请用 start.cmd 启动本地服务。'});
+function select(n){
+ parentId=n;$('target').textContent=n?'回复 #'+n:'回复原帖';$('root').hidden=!n;
+ $('q').value=n?'':'@grok 这是真的吗？';$('q').placeholder='输入追问';
+}
+function branch(){
+ let n=parentId,arr=[];
+ while(n&&arr.length<4){let r=rows[n-1];arr.unshift({q:r.q,msg:r.msg});n=r.parent}
+ return arr
+}
+function evidence(r){
+ $('trace').replaceChildren();$('sources').replaceChildren();
+ add($('trace'),'b','#'+r.n+' · '+r.verdict);
+ add($('trace'),'p','搜索词  '+r.query);
+ add($('trace'),'div','返回 '+r.found+' 条 → 保留 '+r.kept+' 条 → 引用 '+r.sources.length+' 条');
+ add($('trace'),'small',r.at.slice(0,19).replace('T',' ')+' UTC · '+r.models+' 次模型调用 · 1 次搜索'+(r.tokens?' · '+r.tokens+' tokens':''));
+ if(r.review){
+  add($('trace'),'p',r.review+' · '+(r.ms/1000).toFixed(1)+' 秒');
+  for(let f of r.fetches)add($('trace'),'div',f.domain+' · '+f.status,'hint');
+  let details=add($('trace'),'details','');add(details,'summary','各阶段耗时');
+  for(let [k,v] of Object.entries(r.timings))add(details,'div',k+' · '+v+' ms','hint')
+ }
+ if(r.candidates)add($('sources'),'b','以下仅为候选资料，未通过复核');
+ (r.candidates||r.sources).forEach((s,i)=>{
+  let el=add($('sources'),'div','','evidence');
+  add(el,'small',s.domain+' · '+s.date);
+  let a=add(el,'a','['+(i+1)+'] '+s.title+' ↗');a.href=s.url;a.target='_blank';a.rel='noopener noreferrer';
+  if(s.quote)add(el,'blockquote',s.quote);
+  let d=add(el,'details','');add(d,'summary','查看'+(s.kind||'搜索摘要')+'片段');add(d,'p',s.excerpt,'hint');d.open=i===0;
+ })
+}
+function render(r){
+ add($('history'),'div','你 → '+(r.parent?'#'+r.parent:'原帖')+'　'+r.q,'question');
+ let el=add($('history'),'div','','reply');add(el,'b','#'+r.n+' · '+r.verdict);add(el,'p',r.msg);if(r.review)add(el,'small',r.review+' · '+(r.ms/1000).toFixed(1)+' 秒');
+ let row=add(el,'div','','row');
+ add(row,'button','追问这条').onclick=()=>{select(r.n);evidence(r);$('q').focus()};
+ add(row,'button','查看依据 · '+r.sources.length).onclick=()=>{evidence(r);$('trace').scrollIntoView({block:'nearest'})};
+ $('history').scrollTop=$('history').scrollHeight;
+}
+$('root').onclick=()=>select(0);
+$('new').onclick=()=>{
+ if(rows.length&&!confirm('清除当前讨论？可先取消并导出记录。'))return;
+ rows=[];select(0);$('history').replaceChildren();$('sources').replaceChildren();$('trace').textContent='等待新的核查';$('error').textContent='';
+ $('post').readOnly=false;$('post').value='';$('paid').checked=false;enable();$('save').disabled=true;$('post').focus()
+};
+$('save').onclick=()=>{
+ const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify({version:'1.4.1',post:$('post').value,rows},null,2)],{type:'application/json'}));
+ a.download='ThreadLens-'+Date.now()+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),2000)
+};
+for(const t of ['有官方来源吗？','有哪些不同说法？','后来有更新吗？'])add($('prompts'),'button',t).onclick=()=>{$('q').value=(parentId?'':'@grok ')+t;$('q').focus()};
+document.querySelector('form').onsubmit=async e=>{
+ e.preventDefault();if(busy||$('send').disabled)return;
+ let q=$('q').value.trim(),post=$('post').value.trim();
+ if(post.length<4||!q){$('error').textContent='请补充原帖及问题。';return}
+ busy=true;$('error').textContent='';$('busy').textContent='正在检索、选取段落并审查引用，请稍候…';
+ const controls=[...document.querySelectorAll('button,input,textarea')].filter(x=>!x.disabled);controls.forEach(x=>x.disabled=true);
+ try{
+  const res=await fetch('/web',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({post,q,history:branch(),paid:true}),signal:AbortSignal.timeout(195000)});
+  const data=await res.json();
+  if(!res.ok){$('error').textContent=data.error+' 本轮未新增回复，已有证据保留。';return}
+  let r={...data,n:rows.length+1,parent:parentId,q};rows.push(r);$('post').readOnly=true;
+  render(r);evidence(r);select(r.n);$('save').disabled=false;
+ }catch{$('error').textContent='本地服务连接失败或超时，已发出的请求可能计费。未自动重试。'}
+ finally{controls.forEach(x=>x.disabled=false);busy=false;$('busy').textContent='';enable()}
+};
+</script></html>

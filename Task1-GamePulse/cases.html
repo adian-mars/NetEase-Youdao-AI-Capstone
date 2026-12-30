@@ -1,0 +1,22 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>GamePulse · 历史观察</title><style>
+body{margin:0;background:#f2f5f7;color:#163249;font:16px/1.7 system-ui}header{background:#142942;color:white;padding:18px 6%}header a{float:right;color:#85e3d1}main{width:min(1020px,93%);margin:32px auto}h1{font-size:28px}section{margin:20px 0;padding:24px;border-radius:14px;background:white;border:1px solid #dce4ed}h2{margin:0 0 6px;font-size:22px}p{margin:10px 0}a{color:#076b65}small{color:#526676}details{border-top:1px solid #ddd;margin-top:14px;padding-top:10px}summary{cursor:pointer;font-weight:bold}article{padding:12px 0;overflow-wrap:anywhere}aside{background:#fff5dd;color:#794d10;border-radius:6px;padding:14px}
+</style><header>GamePulse　/　内部观察<a href="/">进入盲标复核</a></header><main><h1>值得核查的玩家反馈</h1>
+<aside>规则筛选的历史快照，样本仅代表已采集讨论。来源不足时暂停综合排名和审批。这里不会发送或发布任何内容。</aside>
+<div id="cards"></div></main><script>
+function add(parent,tag,text){const n=document.createElement(tag);n.textContent=text;parent.append(n);return n}
+function show(parent,title,rows){
+ const d=add(parent,'details','');add(d,'summary',title);
+ for(const x of rows){const a=add(d,'article','');add(a,'small',[x.src,x.lang,x.at].filter(Boolean).join(' · '));add(a,'p',x.text);
+ if(/^https:\/\/(steamcommunity\.com|bsky\.app|www\.marvelrivals\.com|www\.narakathegame\.com)\//.test(x.url)){
+ const l=add(a,'a','核对来源 ↗');l.href=x.url;l.target='_blank';l.rel='noopener noreferrer'}}
+}
+const root=document.getElementById('cards');
+fetch('/case-data').then(r=>r.json()).then(list=>{
+ if(!list.length)add(root,'p','当前快照无符合条件的事件。');
+ for(const c of list){
+ const s=add(root,'section','');add(s,'h2',c.title);add(s,'small',(c.game==='2767030'?'漫威争锋':'永劫无间')+' · '+c.phase+' · '+c.start+' 至 '+c.end);
+ add(s,'p',Object.entries(c.sources).map(([k,n])=>k+' '+n+' 条').join(' / '));add(s,'p',c.action);add(s,'aside',c.limit);
+ show(s,'核对玩家原文',c.items);show(s,c.official_status,c.docs);
+ }}).catch(()=>add(root,'p','数据读取失败，请检查 PostgreSQL 连接。'));
+</script></html>
